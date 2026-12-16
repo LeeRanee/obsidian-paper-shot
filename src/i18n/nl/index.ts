@@ -30,6 +30,11 @@ const nl = {
   noMarkdownFile: 'Geen markdown bestanden in de huidige map',
   selectAll: 'Alles selecteren',
   setting: {
+    modal: {
+      basic: 'Basic',
+      property: 'Property card',
+      output: 'Output',
+    },
     metadataCard: {
       label: 'Property card (selective display)',
       description: 'Selectively display note properties on the exported image with a polished layout.',

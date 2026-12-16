@@ -30,6 +30,11 @@ const en = {
   noMarkdownFile: 'No markdown files in the current directory',
   selectAll: 'Select All',
   setting: {
+    modal: {
+      basic: 'Basic',
+      property: 'Property card',
+      output: 'Output',
+    },
     title: 'PaperShot',
     imageWidth: {
       label: 'Default exported image width',

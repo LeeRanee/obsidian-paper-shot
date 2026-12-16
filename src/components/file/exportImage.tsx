@@ -69,6 +69,7 @@ export default async function (
     // 先创建模态框并显示加载状态
     const modal = new Modal(app);
     modal.setTitle(L.imageExportPreview());
+    modal.modalEl.classList.add('paper-shot-export-modal');
     modal.modalEl.style.width = '85vw';
     modal.modalEl.style.maxWidth = '1500px';
     modal.open();

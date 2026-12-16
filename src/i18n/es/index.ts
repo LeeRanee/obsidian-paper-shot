@@ -28,6 +28,11 @@ const es = {
   noMarkdownFile: 'No hay archivos markdown en el directorio actual',
   selectAll: 'Seleccionar todo',
   setting: {
+    modal: {
+      basic: 'Basic',
+      property: 'Property card',
+      output: 'Output',
+    },
     metadataCard: {
       label: 'Property card (selective display)',
       description: 'Selectively display note properties on the exported image with a polished layout.',

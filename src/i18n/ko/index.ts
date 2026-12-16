@@ -31,6 +31,11 @@ const ko = {
   noMarkdownFile: '현재 디렉토리에 마크다운 파일이 없습니다',
   selectAll: '전체 선택',
   setting: {
+    modal: {
+      basic: 'Basic',
+      property: 'Property card',
+      output: 'Output',
+    },
     metadataCard: {
       label: 'Property card (selective display)',
       description: 'Selectively display note properties on the exported image with a polished layout.',

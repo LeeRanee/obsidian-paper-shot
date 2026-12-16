@@ -29,6 +29,11 @@ const hu = {
   noMarkdownFile: 'Nincsenek markdown fájlok az aktuális könyvtárban',
   selectAll: 'Összes kiválasztása',
   setting: {
+    modal: {
+      basic: 'Basic',
+      property: 'Property card',
+      output: 'Output',
+    },
     metadataCard: {
       label: 'Property card (selective display)',
       description: 'Selectively display note properties on the exported image with a polished layout.',

@@ -28,6 +28,11 @@ const zh = {
   noMarkdownFile: '当前目录下没有 markdown 文件',
   selectAll: '全选',
   setting: {
+    modal: {
+      basic: '基础设置',
+      property: '属性卡片',
+      output: '导出设置',
+    },
     title: '文章出图',
     imageWidth: {
       label: '导出的图片默认宽度',

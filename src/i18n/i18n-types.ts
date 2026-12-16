@@ -135,6 +135,20 @@ type RootTranslation = {
 	 */
 	selectAll: string
 	setting: {
+		modal: {
+			/**
+			 * B​a​s​i​c
+			 */
+			basic: string
+			/**
+			 * P​r​o​p​e​r​t​y​ ​c​a​r​d
+			 */
+			property: string
+			/**
+			 * O​u​t​p​u​t
+			 */
+			output: string
+		}
 		/**
 		 * P​a​p​e​r​S​h​o​t
 		 */
@@ -643,6 +657,20 @@ export type TranslationFunctions = {
 	 */
 	selectAll: () => LocalizedString
 	setting: {
+		modal: {
+			/**
+			 * Basic
+			 */
+			basic: () => LocalizedString
+			/**
+			 * Property card
+			 */
+			property: () => LocalizedString
+			/**
+			 * Output
+			 */
+			output: () => LocalizedString
+		}
 		/**
 		 * PaperShot
 		 */

@@ -30,6 +30,11 @@ const da = {
   noMarkdownFile: 'Ingen markdown filer i den aktuelle mappe',
   selectAll: 'Vælg alle',
   setting: {
+    modal: {
+      basic: 'Basic',
+      property: 'Property card',
+      output: 'Output',
+    },
     metadataCard: {
       label: 'Property card (selective display)',
       description: 'Selectively display note properties on the exported image with a polished layout.',

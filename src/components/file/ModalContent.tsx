@@ -10,12 +10,41 @@ import Target, { type TargetRef } from '../common/Target';
 import FormItems from '../common/form/FormItems';
 import { parsePropertyFields } from '../common/PropertyCard';
 
-const formSchema: FormSchema<ISettings> = [
+const basicSchema: FormSchema<ISettings> = [
   {
     label: L.includingFilename(),
     path: 'showFilename',
     type: 'boolean',
   },
+  {
+    label: L.imageWidth(),
+    path: 'width',
+    type: 'number',
+  },
+  {
+    path: 'padding.top',
+    label: L.setting.padding.top(),
+    desc: L.setting.padding.description(),
+    type: 'number',
+  },
+  {
+    path: 'padding.right',
+    label: L.setting.padding.right(),
+    type: 'number',
+  },
+  {
+    path: 'padding.bottom',
+    label: L.setting.padding.bottom(),
+    type: 'number',
+  },
+  {
+    path: 'padding.left',
+    label: L.setting.padding.left(),
+    type: 'number',
+  },
+];
+
+const propertySchema: FormSchema<ISettings> = [
   {
     label: L.setting.metadataCard.label(),
     desc: L.setting.metadataCard.description(),
@@ -49,31 +78,20 @@ const formSchema: FormSchema<ISettings> = [
     ],
     when: { flag: true, path: 'metadataCard.enable' },
   },
+];
+
+const outputSchema: FormSchema<ISettings> = [
   {
-    label: L.imageWidth(),
-    path: 'width',
-    type: 'number',
-  },
-  {
-    path: 'padding.top',
-    label: L.setting.padding.top(),
-    desc: L.setting.padding.description(),
-    type: 'number',
-  },
-  {
-    path: 'padding.right',
-    label: L.setting.padding.right(),
-    type: 'number',
-  },
-  {
-    path: 'padding.bottom',
-    label: L.setting.padding.bottom(),
-    type: 'number',
-  },
-  {
-    path: 'padding.left',
-    label: L.setting.padding.left(),
-    type: 'number',
+    path: 'resolutionMode',
+    label: L.setting.resolutionMode.label(),
+    desc: L.setting.resolutionMode.description(),
+    type: 'select',
+    options: [
+      { text: '1x', value: '1x' },
+      { text: '2x', value: '2x' },
+      { text: '3x', value: '3x' },
+      { text: '4x', value: '4x' },
+    ],
   },
   {
     path: 'split.mode',
@@ -85,18 +103,6 @@ const formSchema: FormSchema<ISettings> = [
       { text: L.setting.split.mode.fixed(), value: 'fixed' },
       { text: L.setting.split.mode.hr(), value: 'hr' },
       { text: L.setting.split.mode.auto(), value: 'auto' },
-    ],
-  },
-  {
-    path: 'resolutionMode',
-    label: L.setting.resolutionMode.label(),
-    desc: L.setting.resolutionMode.description(),
-    type: 'select',
-    options: [
-      { text: "1x", value: '1x' },
-      { text: "2x", value: '2x' },
-      { text: "3x", value: '3x' },
-      { text: "4x", value: '4x' },
     ],
   },
   {
@@ -113,6 +119,9 @@ const formSchema: FormSchema<ISettings> = [
     type: 'number',
     when: (settings) => settings.split.mode === 'fixed',
   },
+];
+
+const authorSchema: FormSchema<ISettings> = [
   {
     label: L.setting.userInfo.show(),
     path: 'authorInfo.show',
@@ -158,6 +167,9 @@ const formSchema: FormSchema<ISettings> = [
     ],
     when: { flag: true, path: 'authorInfo.show' },
   },
+];
+
+const watermarkSchema: FormSchema<ISettings> = [
   {
     label: L.setting.watermark.enable.label(),
     path: 'watermark.enable',
@@ -225,7 +237,7 @@ const ModalContent: FC<{
   const [isGrabbing, setIsGrabbing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const previewOutRef = useRef<HTMLDivElement>(null);
-  const mainHeight = Math.min(764, (window.innerHeight * 0.85) - 225);
+  const mainHeight = Math.min(620, Math.max(280, Math.floor(window.innerHeight * 0.84) - 170));
   const root = useRef<TargetRef>(null);
 
   useEffect(() => {
@@ -404,138 +416,195 @@ const ModalContent: FC<{
   }, [formData]);
 
   return (
-    <div className='paper-shot-preview-root'>
-      <div className='paper-shot-preview-main'>
-        <div className='paper-shot-preview-left'>
-          <FormItems
-            formSchema={formSchema}
-            update={setFormData}
-            settings={formData}
-            app={app}
-          />
-          {formData.metadataCard?.enable && (
-            <div className='paper-shot-property-picker'>
-              <div className='setting-item-name'>
-                {L.setting.metadataCard.picker.label()}
-              </div>
-              <div className='setting-item-description'>
-                {L.setting.metadataCard.picker.description()}
-              </div>
-              {propertyKeys.length > 0 ? (
-                <div className='paper-shot-property-chips'>
-                  {propertyKeys.map(key => {
-                    const selected = selectedPropertyKeys.some(
-                      item => item.toLowerCase() === key.toLowerCase(),
-                    );
-                    return (
-                      <button
-                        key={key}
-                        type='button'
-                        className={`paper-shot-property-chip${selected ? ' is-selected' : ''}`}
-                        onClick={() => togglePropertyKey(key)}
-                      >
-                        {key}
-                      </button>
-                    );
-                  })}
+    <div className='paper-shot-preview-root paper-shot-export-root'>
+      <div className='paper-shot-export-body'>
+        <aside className='paper-shot-export-sidebar'>
+          <div className='paper-shot-export-scroll'>
+            <section className='paper-shot-export-section'>
+              <div className='paper-shot-export-section-title'>{L.setting.modal.basic()}</div>
+              <FormItems
+                formSchema={basicSchema}
+                update={setFormData}
+                settings={formData}
+                app={app}
+              />
+            </section>
+            <section className='paper-shot-export-section'>
+              <div className='paper-shot-export-section-title'>{L.setting.modal.property()}</div>
+              <FormItems
+                formSchema={propertySchema.slice(0, 2)}
+                update={setFormData}
+                settings={formData}
+                app={app}
+              />
+              {formData.metadataCard?.enable && (
+                <div className='paper-shot-property-picker'>
+                  <div className='setting-item-name'>
+                    {L.setting.metadataCard.picker.label()}
+                  </div>
+                  <div className='setting-item-description'>
+                    {L.setting.metadataCard.picker.description()}
+                  </div>
+                  {propertyKeys.length > 0 ? (
+                    <div className='paper-shot-property-chips'>
+                      {propertyKeys.map(key => {
+                        const selected = selectedPropertyKeys.some(
+                          item => item.toLowerCase() === key.toLowerCase(),
+                        );
+                        return (
+                          <button
+                            key={key}
+                            type='button'
+                            className={'paper-shot-property-chip' + (selected ? ' is-selected' : '')}
+                            onClick={() => togglePropertyKey(key)}
+                          >
+                            {key}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className='paper-shot-property-picker-empty'>
+                      {L.setting.metadataCard.picker.empty()}
+                    </div>
+                  )}
+                  {propertyKeys.length > 0 && selectedPropertyKeys.length === 0 && (
+                    <div className='paper-shot-property-picker-hint'>
+                      {L.setting.metadataCard.picker.hint()}
+                    </div>
+                  )}
+                </div>
+              )}
+              <FormItems
+                formSchema={propertySchema.slice(2)}
+                update={setFormData}
+                settings={formData}
+                app={app}
+              />
+            </section>
+            <section className='paper-shot-export-section'>
+              <div className='paper-shot-export-section-title'>{L.setting.modal.output()}</div>
+              <FormItems
+                formSchema={outputSchema}
+                update={setFormData}
+                settings={formData}
+                app={app}
+              />
+            </section>
+            <section className='paper-shot-export-section'>
+              <div className='paper-shot-export-section-title'>{L.setting.userInfo.title()}</div>
+              <FormItems
+                formSchema={authorSchema}
+                update={setFormData}
+                settings={formData}
+                app={app}
+              />
+            </section>
+            <section className='paper-shot-export-section'>
+              <div className='paper-shot-export-section-title'>{L.setting.watermark.title()}</div>
+              <FormItems
+                formSchema={watermarkSchema}
+                update={setFormData}
+                settings={formData}
+                app={app}
+              />
+            </section>
+          </div>
+          <div className='paper-shot-export-sidebar-note'>{L.moreSetting()}</div>
+        </aside>
+        <div className='paper-shot-export-preview'>
+          <div className='paper-shot-export-stage'>
+            <div
+              className='paper-shot-export-canvas'
+              ref={previewOutRef}
+              style={{
+                cursor: isGrabbing ? 'grabbing' : 'grab',
+              }}
+            >
+              {isLoading ? (
+                <div className="paper-shot-loading">
+                  <div className="paper-shot-loading-spinner"></div>
+                  <div className="paper-shot-loading-text">{L.loading()}</div>
                 </div>
               ) : (
-                <div className='paper-shot-property-picker-empty'>
-                  {L.setting.metadataCard.picker.empty()}
-                </div>
-              )}
-              {propertyKeys.length > 0 && selectedPropertyKeys.length === 0 && (
-                <div className='paper-shot-property-picker-hint'>
-                  {L.setting.metadataCard.picker.hint()}
-                </div>
+                <TransformWrapper
+                  minScale={calculateScale()}
+                  maxScale={4}
+                  pinch={{ step: 20 }}
+                  doubleClick={{ mode: 'reset' }}
+                  centerZoomedOut={false}
+                  onPanning={() => {
+                    setIsGrabbing(true);
+                  }}
+                  onPanningStop={() => {
+                    setIsGrabbing(false);
+                  }}
+                  onTransformed={(e) => {
+                    setScale(e.state.scale);
+                  }}
+                  initialScale={1}
+                >
+                  <TransformComponent
+                    wrapperStyle={{
+                      width: '100%',
+                      height: mainHeight,
+                    }}
+                    contentStyle={{
+                      border: '1px var(--divider-color) solid',
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.12)',
+                    }}
+                  >
+                    <Target
+                      ref={root}
+                      frontmatter={frontmatter}
+                      markdownEl={markdownEl}
+                      setting={formData}
+                      metadataMap={metadataMap}
+                      app={app}
+                      title={title}
+                      scale={scale}
+                      isProcessing={processing}
+                      onSplitChange={handleSplitChange}
+                    ></Target>
+                  </TransformComponent>
+                </TransformWrapper>
               )}
             </div>
-          )}
-          {formData.split.mode !== 'none' && formData.split.mode !== 'hr' && <div className='info-text'>
-            {L.splitInfo({ rootHeight, splitHeight: formData.split.height, pages })}
-          </div>}
-          {formData.split.mode === 'hr' && <div className='info-text'>
-            {L.splitInfoHr({ rootHeight, pages })}
-          </div>}
-          <div className='info-text'>{L.moreSetting()}</div>
-        </div>
-        <div className='paper-shot-preview-right'>
-          <div
-            className='paper-shot-preview-out'
-            ref={previewOutRef}
-            style={{
-              height: mainHeight,
-              cursor: isGrabbing ? 'grabbing' : 'grab',
-            }}
-          >
-            {isLoading ? (
-              <div className="paper-shot-loading">
-                <div className="paper-shot-loading-spinner"></div>
-                <div className="paper-shot-loading-text">{L.loading()}</div>
-              </div>
-            ) : (
-              <TransformWrapper
-                minScale={calculateScale()}
-                maxScale={4}
-                pinch={{ step: 20 }}
-                doubleClick={{ mode: 'reset' }}
-                centerZoomedOut={false}
-                onPanning={() => {
-                  setIsGrabbing(true);
-                }}
-                onPanningStop={() => {
-                  setIsGrabbing(false);
-                }}
-                onTransformed={(e) => {
-                  setScale(e.state.scale);
-                }}
-                initialScale={1}
-              >
-                <TransformComponent
-                  wrapperStyle={{
-                    width: '100%',
-                    height: mainHeight,
-                  }}
-                  contentStyle={{
-                    border: '1px var(--divider-color) solid',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    boxShadow: '0 0 10px 10px rgba(0,0,0,0.15)',
-                  }}
-                >
-                  <Target
-                    ref={root}
-                    frontmatter={frontmatter}
-                    markdownEl={markdownEl}
-                    setting={formData}
-                    metadataMap={metadataMap}
-                    app={app}
-                    title={title}
-                    scale={scale}
-                    isProcessing={processing}
-                    onSplitChange={handleSplitChange}
-                  ></Target>
-                </TransformComponent>
-              </TransformWrapper>
-            )}
           </div>
-          <div className='info-text'>{L.guide()}</div>
+          <div className='paper-shot-export-guide'>{L.guide()}</div>
         </div>
       </div>
-      <div className='paper-shot-preview-actions'>
-        {pages === 1 && (
-          <div>
+      <footer className='paper-shot-export-footer'>
+        <div className='paper-shot-export-footer-info'>
+          {formData.split.mode !== 'none' && formData.split.mode !== 'hr' && (
+            <span>{L.splitInfo({ rootHeight, splitHeight: formData.split.height, pages })}</span>
+          )}
+          {formData.split.mode === 'hr' && (
+            <span>{L.splitInfoHr({ rootHeight, pages })}</span>
+          )}
+          {!allowCopy && (
+            <span className='paper-shot-export-warning'>
+              {L.notAllowCopy({ format: formData.format.replace(/\d$/, '').toUpperCase() })}
+            </span>
+          )}
+        </div>
+        <div className='paper-shot-export-footer-actions'>
+          {pages === 1 && (
             <button onClick={handleCopy} disabled={processing || !allowCopy || isLoading}>
               {L.copy()}
             </button>
-            {allowCopy || <p>{L.notAllowCopy({ format: formData.format.replace(/\d$/, '').toUpperCase() })}</p>}
-          </div>
-        )}
-
-        <button onClick={() => pages === 1 ? handleSave() : handleSaveAll()} disabled={processing || isLoading}>
-          {Platform.isMobile ? L.saveVault() : L.save()}
-        </button>
-      </div>
+          )}
+          <button
+            className='mod-cta'
+            onClick={() => pages === 1 ? handleSave() : handleSaveAll()}
+            disabled={processing || isLoading}
+          >
+            {Platform.isMobile ? L.saveVault() : L.save()}
+          </button>
+        </div>
+      </footer>
     </div>
   );
 };
