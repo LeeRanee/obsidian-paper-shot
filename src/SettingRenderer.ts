@@ -52,7 +52,7 @@ export class SettingRenderer {
     this.containerEl.createEl('p', { text: 'Github: ' }).createEl('a', {
       text: 'PaperShot',
       attr: {
-        href: 'https://github.com/LeeRanee/obsidian-export-image',
+        href: 'https://github.com/LeeRanee/obsidian-paper-shot',
         target: '_blank',
       },
     });
