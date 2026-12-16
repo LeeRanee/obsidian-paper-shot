@@ -22,14 +22,14 @@ const hu = {
   invalidWidth: 'Kérlek, adj meg egy ésszerű szélességi értéket.',
   resolutionMode: 'Felbontás módja',
   moreSetting:
-    'További részletes beállítások a `Képként exportálás` bővítmény beállításaiban találhatóak.',
+    'További részletes beállítások a `PaperShot` bővítmény beállításaiban találhatóak.',
   guide: 'Húzással mozgatható, görgetéssel vagy csipetmozdulattal zoomolható, dupla kattintással visszaállítható.',
   copyNotAllowed: 'A pdf formátum másolása nem támogatott',
   exportAll: 'Kiválasztott jegyzetek exportálása',
   noMarkdownFile: 'Nincsenek markdown fájlok az aktuális könyvtárban',
   selectAll: 'Összes kiválasztása',
   setting: {
-    title: 'Képként exportálás',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Alapértelmezett exportált képszelesség',
       description:

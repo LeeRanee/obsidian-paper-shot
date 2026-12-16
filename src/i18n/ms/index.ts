@@ -21,14 +21,14 @@ const ms = {
   invalidWidth: 'Sila tetapkan lebar dengan angka yang munasabah.',
   resolutionMode: 'Gunakan imej resolusi tinggi',
   moreSetting:
-    'Seting lebih terperinci boleh didapati dalam tetapan plugin `Eksport Imej`.',
+    'Seting lebih terperinci boleh didapati dalam tetapan plugin `PaperShot`.',
   guide: 'Seret untuk Bergerak, gulir atau cubit untuk zoom masuk/keluar, klik dua kali untuk menetapkan semula.',
   copyNotAllowed: 'format pdf tidak disokong untuk disalin',
   exportAll: 'Eksport Nota Terpilih',
   noMarkdownFile: 'Tiada fail markdown dalam direktori semasa',
   selectAll: 'Pilih Semua',
   setting: {
-    title: 'Eksport Imej',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Lebar Imej Eksport Lalai',
       description:

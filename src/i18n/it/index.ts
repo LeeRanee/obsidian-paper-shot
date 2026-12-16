@@ -21,14 +21,14 @@ const it = {
   loading: 'Caricamento del contenuto del documento...',
   invalidWidth: 'Imposta una larghezza ragionevole.',
   resolutionMode: 'Usa immagine in alta risoluzione',
-  moreSetting: 'Ulteriori impostazioni si trovano nelle impostazioni del plugin `Export Image`.',
+  moreSetting: 'Ulteriori impostazioni si trovano nelle impostazioni del plugin `PaperShot`.',
   guide: 'Trascina per muovere, scorri o pizzica per ingrandire/rimpicciolire, doppio clic per ripristinare.',
   copyNotAllowed: 'Il formato pdf non è supportato per la copia',
   exportAll: 'Esporta note selezionate',
   noMarkdownFile: 'Nessun file markdown nella directory corrente',
   selectAll: 'Seleziona tutto',
   setting: {
-    title: 'Esporta immagine',
+    title: 'PaperShot',
     padding: {
       title: 'Margine immagine',
       description: 'Imposta il padding per l\'immagine esportata. Il valore predefinito è 6px per tutti i lati.',

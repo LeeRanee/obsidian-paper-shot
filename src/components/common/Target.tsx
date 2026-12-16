@@ -146,7 +146,7 @@ const Target = forwardRef<
   return (
     <div ref={clipRef}>
       <div
-        className={clsx('export-image-root markdown-reading-view', frontmatter?.cssclasses || frontmatter?.cssclass)}
+        className={clsx('paper-shot-root markdown-reading-view', frontmatter?.cssclasses || frontmatter?.cssclass)}
         ref={rootRef}
         style={{
           display: 'flex',
@@ -161,7 +161,7 @@ const Target = forwardRef<
       >
         <Watermark {...watermarkProps}>
           <div
-            className='markdown-preview-view markdown-rendered export-image-preview-container'
+            className='markdown-preview-view markdown-rendered paper-shot-preview-container'
             style={{
               width: `${setting.width}px`,
               transition: 'width 0.25s',
@@ -190,7 +190,7 @@ const Target = forwardRef<
                   </div>
                 </div>
               )}
-            <div ref={contentRef} className={`export-image-split-${setting.split.mode} export-image-markdown`}></div>
+            <div ref={contentRef} className={`paper-shot-split-${setting.split.mode} paper-shot-markdown`}></div>
           </div>
         </Watermark>
         {setting.authorInfo.show

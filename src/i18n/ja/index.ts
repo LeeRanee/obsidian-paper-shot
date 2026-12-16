@@ -21,14 +21,14 @@ const ja = {
   loading: 'ドキュメントの内容を読み込んでいます...',
   invalidWidth: '適切な幅を設定してください。',
   resolutionMode: '高解像度の画像を使用する',
-  moreSetting: '`画像をエクスポート`プラグインの設定で、より詳細な設定ができます。',
+  moreSetting: '`PaperShot`プラグインの設定で、より詳細な設定ができます。',
   guide: 'ドラッグして移動、スクロールまたはピンチでズームイン/アウト、ダブルクリックでリセット。',
   copyNotAllowed: 'pdf形式はコピーをサポートしていません',
   exportAll: '選択したノートをエクスポート',
   noMarkdownFile: '現在のディレクトリにマークダウンファイルがありません',
   selectAll: 'すべて選択',
   setting: {
-    title: '画像をエクスポート',
+    title: 'PaperShot',
     imageWidth: {
       label: 'エクスポートされる画像のデフォルト幅',
       description: 'ピクセル単位でエクスポートされる画像の幅を設定します。デフォルトは640pxです。',

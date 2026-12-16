@@ -23,14 +23,14 @@ const pt = {
   invalidWidth: 'Por favor, defina uma largura razoável.',
   resolutionMode: 'Usar imagem de maior resolução',
   moreSetting:
-    'Configurações mais detalhadas podem ser encontradas nas configurações do plugin `Exportar Imagem`.',
+    'Configurações mais detalhadas podem ser encontradas nas configurações do plugin `PaperShot`.',
   guide: 'Arraste para mover, role ou belisque para ampliar/reduzir, clique duas vezes para redefinir.',
   copyNotAllowed: 'formato pdf não é suportado para cópia',
   exportAll: 'Exportar Notas Selecionadas',
   noMarkdownFile: 'Nenhum arquivo markdown no diretório atual',
   selectAll: 'Selecionar Tudo',
   setting: {
-    title: 'Exportar Imagem',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Largura padrão da imagem exportada',
       description:

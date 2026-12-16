@@ -47,7 +47,7 @@ const Preview: FC<{ setting: ISettings; el: HTMLDivElement }> = ({
   return (
     <Watermark {...properties}>
       <div
-        className='markdown-preview-view markdown-rendered export-image-setting-preview-mock'
+        className='markdown-preview-view markdown-rendered paper-shot-setting-preview-mock'
         ref={container}
       ></div>
     </Watermark>

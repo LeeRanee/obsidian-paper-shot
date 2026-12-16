@@ -57,7 +57,7 @@ const ImageSelect: FC<{
     }
   }, [onSelect, selected]);
   return (
-    <div className='export-image-select-photo'>
+    <div className='paper-shot-select-photo'>
       <div className='search-input-container'>
         <input
           enterKeyHint='search'
@@ -71,8 +71,8 @@ const ImageSelect: FC<{
         />
         <div className='search-input-clear-button'></div>
       </div>
-      <div className='export-image-select-photo-main'>
-        <div className='export-image-select-photo-left'>
+      <div className='paper-shot-select-photo-main'>
+        <div className='paper-shot-select-photo-left'>
           {list.length > 0 ? (
             list.map(file => (
               <div
@@ -92,17 +92,17 @@ const ImageSelect: FC<{
               </div>
             ))
           ) : (
-            <div className='export-image-select-empty'>
+            <div className='paper-shot-select-empty'>
               {L.imageSelect.empty()}
             </div>
           )}
         </div>
-        <div className='export-image-select-preview' ref={previewRef}></div>
+        <div className='paper-shot-select-preview' ref={previewRef}></div>
       </div>
-      <div className='export-image-select-selected'>
+      <div className='paper-shot-select-selected'>
         {selected?.path || ' '}
       </div>
-      <div className='export-image-select-actions'>
+      <div className='paper-shot-select-actions'>
         <button
           className='mod-cta'
           disabled={!selected}

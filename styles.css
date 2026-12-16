@@ -7,35 +7,35 @@ If your plugin does not need CSS, delete this file.
 
 */
 
-.export-image-preview-container {
+.paper-shot-preview-container {
   pointer-events: none;
 }
 
-.export-image-root .obsidian-banner-wrapper {
+.paper-shot-root .obsidian-banner-wrapper {
   margin-top: 0 !important;
   padding-top: 0;
 }
 
-.export-image-root .markdown-preview-view:has(.obsidian-banner-wrapper) {
+.paper-shot-root .markdown-preview-view:has(.obsidian-banner-wrapper) {
   padding-top: calc(var(--banner-height) + var(--size-4-6));
 }
 
-.export-image-root.markdown-reading-view {
+.paper-shot-root.markdown-reading-view {
   container-type: normal !important;
 }
 
-.export-image-root pre {
+.paper-shot-root pre {
   overflow: hidden;
 }
 
-.export-image-preview-main {
+.paper-shot-preview-main {
   display: flex;
   margin: 20px 0;
   flex-wrap: nowrap;
   --line-height-tight: 20px;
 }
 
-.export-image-preview-left {
+.paper-shot-preview-left {
   width: 50%;
   padding: 20px;
   overflow-y: auto;
@@ -44,26 +44,26 @@ If your plugin does not need CSS, delete this file.
   box-sizing: border-box;
 }
 
-.export-image-preview-right {
+.paper-shot-preview-right {
   width: 50%;
   padding: 20px;
   box-sizing: border-box;
 }
 
 @media (max-width: 1000px) {
-  .export-image-preview-main {
+  .paper-shot-preview-main {
     flex-wrap: wrap;
   }
-  .export-image-preview-left {
+  .paper-shot-preview-left {
     width: 100%;
   }
 
-  .export-image-preview-right {
+  .paper-shot-preview-right {
     width: 100%;
   }
 }
 
-.export-image-preview-out {
+.paper-shot-preview-out {
   width: 100%;
   transition: width 0.25s;
   background-size: 20px 20px;
@@ -84,13 +84,13 @@ If your plugin does not need CSS, delete this file.
     );
 }
 
-.export-image-preview-root .info-text {
+.paper-shot-preview-root .info-text {
   line-height: 20px;
   opacity: 0.6;
   font-size: 12px;
   margin-top: 16px;
 }
-.export-image-root .user-info-container {
+.paper-shot-root .user-info-container {
   display: flex;
   padding: 16px 32px;
   alignitems: center;
@@ -103,54 +103,54 @@ If your plugin does not need CSS, delete this file.
   background-size: cover;
   margin: 0 20px;
 }
-.export-image-root .user-info-name {
+.paper-shot-root .user-info-name {
   font-size: 16px;
   padding-bottom: 6px;
 }
-.export-image-root .user-info-remark {
+.paper-shot-root .user-info-remark {
   opacity: 0.5;
   font-size: 12px;
   white-space: nowrap;
 }
 
-.export-image-preview-actions {
+.paper-shot-preview-actions {
   display: flex;
   align-items: start;
   justify-content: center;
 }
-.export-image-preview-actions button {
+.paper-shot-preview-actions button {
   margin: 0 32px;
 }
 
-.export-image-preview-actions p {
+.paper-shot-preview-actions p {
   margin: 5px 0 0 0;
   font-size: 12px;
   color: var(--color-red);
   text-align: center;
 }
 
-.export-image-root .multi-select-pill-content {
+.paper-shot-root .multi-select-pill-content {
   margin: 0 6px;
 }
-.export-image-root .metadata-property-name {
+.paper-shot-root .metadata-property-name {
   padding: var(--size-4-1) var(--size-4-2);
   text-overflow: ellipsis;
   overflow: hidden;
   height: var(--input-height);
 }
 
-.export-image-select-photo {
+.paper-shot-select-photo {
   padding: 20px;
   display: flex;
   flex-direction: column;
 }
-.export-image-select-photo-main {
+.paper-shot-select-photo-main {
   margin-top: 20px;
   border-radius: 8px;
   border: 1px solid var(--background-modifier-border);
   display: flex;
 }
-.export-image-select-photo-left {
+.paper-shot-select-photo-left {
   border-right: 1px solid var(--background-modifier-border);
   height: 300px;
   overflow-y: auto;
@@ -161,19 +161,19 @@ If your plugin does not need CSS, delete this file.
   word-break: keep-all;
   overflow-x: hidden;
 }
-.export-image-select-item {
+.paper-shot-select-item {
   cursor: pointer;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow-x: hidden;
 }
-.export-image-select-empty {
+.paper-shot-select-empty {
   text-align: center;
   font-size: 16px;
   margin-top: 50px;
   opacity: 0.8;
 }
-.export-image-select-preview {
+.paper-shot-select-preview {
   padding: 20px;
   height: 300px;
   width: 200px;
@@ -181,24 +181,24 @@ If your plugin does not need CSS, delete this file.
   justify-content: center;
   align-items: center;
 }
-.export-image-select-selected {
+.paper-shot-select-selected {
   font-size: 12px;
   margin-top: 8px;
   opacity: 0.7;
 }
 
-.export-image-select-actions {
+.paper-shot-select-actions {
   margin-top: 40px;
   display: flex;
   justify-content: center;
 }
 
-.export-image-setting-preview-mock {
+.paper-shot-setting-preview-mock {
   border: 1px solid var(--background-modifier-border);
   border-radius: 8px;
 }
 
-.export-image-progress-bar {
+.paper-shot-progress-bar {
   max-width: 320px;
   width: 100%;
   height: var(--size-4-2);
@@ -207,7 +207,7 @@ If your plugin does not need CSS, delete this file.
   box-shadow: inset 0 0 0 1px var(--background-modifier-border);
 }
 
-.export-image-progress-bar-inner {
+.paper-shot-progress-bar-inner {
   width: 0;
   height: 100%;
   border-radius: var(--radius-s);
@@ -215,40 +215,40 @@ If your plugin does not need CSS, delete this file.
   transition: width 0.6s;
 }
 
-.export-image-preview-file-item {
+.paper-shot-preview-file-item {
   display: flex;
   align-items: center;
   padding-top: 10px;
 }
-.export-image-select-all {
+.paper-shot-select-all {
   font-weight: bolder;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--background-modifier-border);
 }
-.export-image-filename {
+.paper-shot-filename {
   padding-left: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
 }
-.export-image-select-number {
+.paper-shot-select-number {
   flex-grow: 1;
   text-align: right;
 }
 
-.export-image-hidden {
+.paper-shot-hidden {
   position: fixed;
   top: 9999px;
   width: auto;
   height: auto;
 }
 
-.export-image-split-hr hr {
+.paper-shot-split-hr hr {
   opacity: 0;
   height: 0;
 }
 
-.export-image-loading {
+.paper-shot-loading {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -259,7 +259,7 @@ If your plugin does not need CSS, delete this file.
   border-radius: 8px;
 }
 
-.export-image-loading-spinner {
+.paper-shot-loading-spinner {
   width: 60px;
   height: 60px;
   border: 4px solid var(--background-secondary);
@@ -272,7 +272,7 @@ If your plugin does not need CSS, delete this file.
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.export-image-loading-text {
+.paper-shot-loading-text {
   font-size: 16px;
   color: var(--text-normal);
   text-align: center;

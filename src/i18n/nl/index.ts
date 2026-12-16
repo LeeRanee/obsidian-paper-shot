@@ -23,14 +23,14 @@ const nl = {
   invalidWidth: 'Stel een redelijke breedte in.',
   resolutionMode: 'Gebruik afbeelding met hogere resolutie',
   moreSetting:
-    'Meer gedetailleerde instellingen zijn te vinden in de `Exporteer afbeelding` plugin-instellingen.',
+    'Meer gedetailleerde instellingen zijn te vinden in de `PaperShot` plugin-instellingen.',
   guide: 'Sleep om te bewegen, scroll of knijp om in/uit te zoomen, dubbelklik om te resetten.',
   copyNotAllowed: 'pdf formaat wordt niet ondersteund voor kopiëren',
   exportAll: 'Geselecteerde notities exporteren',
   noMarkdownFile: 'Geen markdown bestanden in de huidige map',
   selectAll: 'Alles selecteren',
   setting: {
-    title: 'Afbeelding exporteren',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Standaard geëxporteerde afbeeldingsbreedte',
       description:

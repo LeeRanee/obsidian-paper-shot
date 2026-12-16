@@ -50,7 +50,7 @@ export class SettingRenderer {
     this.containerEl.empty();
     this.containerEl.createEl('h3', { text: L.setting.title() });
     this.containerEl.createEl('p', { text: 'Github: ' }).createEl('a', {
-      text: 'zhouhua/obsidian-export-image',
+      text: 'PaperShot',
       attr: {
         href: 'https://github.com/zhouhua/obsidian-export-image',
         target: '_blank',

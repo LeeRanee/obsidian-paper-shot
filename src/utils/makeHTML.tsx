@@ -57,5 +57,5 @@ export default async function makeHTML(
     />,
   );
   await delay(100);
-  return (element).closest('.export-image-root') || element;
+  return (element).closest('.paper-shot-root') || element;
 }

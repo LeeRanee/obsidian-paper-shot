@@ -21,14 +21,14 @@ const es = {
   loading: 'Cargando contenido del documento...',
   invalidWidth: 'Por favor, establezca un ancho razonable.',
   resolutionMode: 'Usar imagen de mayor resolución',
-  moreSetting: 'Puedes encontrar configuraciones más detalladas en los ajustes del plugin `Exportar como imagen`.',
+  moreSetting: 'Puedes encontrar configuraciones más detalladas en los ajustes del plugin `PaperShot`.',
   guide: 'Arrastra para mover, desplaza o pellizca para acercar/alejar, doble clic para restablecer.',
   copyNotAllowed: 'El formato pdf no es compatible para copiar',
   exportAll: 'Exportar notas seleccionadas',
   noMarkdownFile: 'No hay archivos markdown en el directorio actual',
   selectAll: 'Seleccionar todo',
   setting: {
-    title: 'Exportar como imagen',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Ancho de imagen exportada por defecto',
       description: 'Establece el ancho de la imagen exportada en píxeles. El predeterminado es 640px.',

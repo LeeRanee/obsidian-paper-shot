@@ -23,14 +23,14 @@ const de = {
   invalidWidth: 'Bitte setzen Sie eine vernünftige Breite.',
   resolutionMode: 'Bild mit höherer Auflösung verwenden',
   moreSetting:
-    'Detailliertere Einstellungen finden Sie in den `Bild exportieren` Plugin-Einstellungen.',
+    'Detailliertere Einstellungen finden Sie in den `PaperShot` Plugin-Einstellungen.',
   guide: 'Ziehen zum Bewegen, scrollen oder kneifen zum Zoomen, Doppelklick zum Zurücksetzen.',
   copyNotAllowed: 'Das pdf-Format wird für das Kopieren nicht unterstützt',
   exportAll: 'Ausgewählte Notizen exportieren',
   noMarkdownFile: 'Keine Markdown-Dateien im aktuellen Verzeichnis',
   selectAll: 'Alles auswählen',
   setting: {
-    title: 'Bild exportieren',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Standardmäßige exportierte Bildbreite',
       description:

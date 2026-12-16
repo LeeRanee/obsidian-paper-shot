@@ -24,14 +24,14 @@ const ko = {
   invalidWidth: '적절한 너비를 설정해주세요.',
   resolutionMode: '고해상도 이미지 사용',
   moreSetting:
-    '`이미지로 내보내기` 플러그인 설정에서 더 자세한 설정을 찾을 수 있습니다.',
+    '`PaperShot` 플러그인 설정에서 더 자세한 설정을 찾을 수 있습니다.',
   guide: '이동하려면 드래그하고, 확대/축소하려면 스크롤하거나 핀치하세요, 더블 클릭으로 초기화합니다.',
   copyNotAllowed: 'pdf 형식은 복사를 지원하지 않습니다',
   exportAll: '선택된 노트 내보내기',
   noMarkdownFile: '현재 디렉토리에 마크다운 파일이 없습니다',
   selectAll: '전체 선택',
   setting: {
-    title: '이미지로 내보내기',
+    title: 'PaperShot',
     imageWidth: {
       label: '내보낼 이미지의 기본 너비',
       description:

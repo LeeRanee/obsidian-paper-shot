@@ -2,11 +2,11 @@
 
 <center>
 
-![obsidian-export-image](https://socialify.git.ci/zhouhua/obsidian-export-image/image?custom_description=Easily+convert+your+article+to+image&description=1&font=KoHo&language=1&logo=https%3A%2F%2Fobsidian.md%2Fimages%2Fobsidian-logo-gradient.svg&name=1&owner=1&pattern=Charlie+Brown&stargazers=1&theme=Auto)
+![PaperShot](https://socialify.git.ci/zhouhua/obsidian-export-image/image?custom_description=Easily+convert+your+article+to+image&description=1&font=KoHo&language=1&logo=https%3A%2F%2Fobsidian.md%2Fimages%2Fobsidian-logo-gradient.svg&name=1&owner=1&pattern=Charlie+Brown&stargazers=1&theme=Auto)
 
 </center>
 
-# Obsidian 导出图片插件
+# Obsidian 文章出图插件（PaperShot）
 
 ![GitHub Release](https://img.shields.io/github/v/release/zhouhua/obsidian-export-image?include_prereleases&style=flat) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/zhouhua/obsidian-export-image/total?style=flat)
 
@@ -44,17 +44,17 @@
 
 ### Obsidian
 
-在社区插件中搜索 `Export Image`。
+在社区插件中搜索 `PaperShot`。
 
 ## 自定义样式
 
 为了方便有经验的用户编写自己的 CSS 样式，下面列出导出图片的完整 DOM 结构。
 
 ```html
-<!-- 导出图片根节点 -->
-<div class="export-image-root markdown-reading-view">
+<!-- 文章出图根节点 -->
+<div class="paper-shot-root markdown-reading-view">
   <!-- 水印容器 -->
-  <div class="markdown-preview-view markdown-rendered export-image-preview-container">
+  <div class="markdown-preview-view markdown-rendered paper-shot-preview-container">
     <!-- 内联标题 -->
     <div class="inline-title"></div>
     <!-- 元数据 -->

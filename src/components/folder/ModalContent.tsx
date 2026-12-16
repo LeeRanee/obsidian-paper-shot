@@ -138,16 +138,16 @@ const ModalContent: FC<{
 
   return (
     <>
-      <div className='export-image-hidden' ref={hiddenRef}></div>
+      <div className='paper-shot-hidden' ref={hiddenRef}></div>
       <div
-        className='export-image-preview-root'
+        className='paper-shot-preview-root'
         style={{
           pointerEvents: running ? 'none' : 'unset',
           cursor: 'not-allowed',
         }}
       >
-        <div className='export-image-preview-main'>
-          <div className='export-image-preview-left'>
+        <div className='paper-shot-preview-main'>
+          <div className='paper-shot-preview-left'>
             <FormItems
               formSchema={formSchema}
               update={setFormData}
@@ -156,25 +156,25 @@ const ModalContent: FC<{
             />
           </div>
           <div
-            className='export-image-preview-right'
+            className='paper-shot-preview-right'
             style={{ maxHeight: 320, overflowY: 'auto' }}
           >
             {fileList.length > 0 ? (
               <div>
-                <div className='export-image-preview-file-item export-image-select-all'>
+                <div className='paper-shot-preview-file-item paper-shot-select-all'>
                   <input
                     type='checkbox'
                     checked={selectFiles.length === fileList.length}
                     onChange={selectAll}
                   />
-                  <span className='export-image-filename'>{L.selectAll()}</span>
-                  <span className='export-image-select-number'>
+                  <span className='paper-shot-filename'>{L.selectAll()}</span>
+                  <span className='paper-shot-select-number'>
                     {selectFiles.length}/{fileList.length}
                   </span>
                 </div>
                 {fileList.map(file => (
                   <div
-                    className='export-image-preview-file-item'
+                    className='paper-shot-preview-file-item'
                     key={file.path}
                   >
                     <input
@@ -188,7 +188,7 @@ const ModalContent: FC<{
                         }
                       }}
                     />
-                    <span className='export-image-filename' title={file.path}>
+                    <span className='paper-shot-filename' title={file.path}>
                       {file.path}
                     </span>
                   </div>
@@ -200,12 +200,12 @@ const ModalContent: FC<{
           </div>
         </div>
         <div
-          className='export-image-preview-actions'
+          className='paper-shot-preview-actions'
           style={{ justifyContent: 'space-around' }}
         >
-          <div className='export-image-progress-bar' style={{ width: '40%' }}>
+          <div className='paper-shot-progress-bar' style={{ width: '40%' }}>
             <div
-              className='export-image-progress-bar-inner'
+              className='paper-shot-progress-bar-inner'
               style={{
                 width: `${selectFiles.length > 0 ? 100 * (finished / selectFiles.length) : 0
                   }%`,

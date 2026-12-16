@@ -22,14 +22,14 @@ const ro = {
   invalidWidth: 'Vă rugăm să setați lățimea la un număr rezonabil.',
   resolutionMode: 'Folosește imagine cu rezoluție mai mare',
   moreSetting:
-    'Setări mai detaliate pot fi găsite în setările pluginului `Exportă imagine`.',
+    'Setări mai detaliate pot fi găsite în setările pluginului `PaperShot`.',
   guide: 'Trageți pentru a muta, derulați sau ciupiți pentru zoom, faceți dublu clic pentru a reseta.',
   copyNotAllowed: 'formatul pdf nu este suportat pentru copiere',
   exportAll: 'Exportă notele selectate',
   noMarkdownFile: 'Niciun fișier markdown în directorul curent',
   selectAll: 'Selectează tot',
   setting: {
-    title: 'Exportă imagine',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Lățimea implicită a imaginii exportate',
       description:

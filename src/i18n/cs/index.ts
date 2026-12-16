@@ -22,14 +22,14 @@ const cs = {
   invalidWidth: 'Nastavte prosím rozumnou šířku.',
   resolutionMode: 'Povolit obrázek s dvojnásobným rozlišením',
   moreSetting:
-    'Podrobnější nastavení naleznete v nastavení pluginu `Exportovat obrázek`.',
+    'Podrobnější nastavení naleznete v nastavení pluginu `PaperShot`.',
   guide: 'Tažením přesuňte, posouváním nebo špetkou zvětšte/zmenšte, dvojím kliknutím resetujte.',
   copyNotAllowed: 'Formát pdf není podporován pro kopírování',
   exportAll: 'Exportovat vybrané poznámky',
   noMarkdownFile: 'V aktuálním adresáři nejsou žádné soubory markdown',
   selectAll: 'Vybrat vše',
   setting: {
-    title: 'Exportovat obrázek',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Výchozí šířka exportovaného obrázku',
       description:

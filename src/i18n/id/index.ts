@@ -21,14 +21,14 @@ const id = {
   invalidWidth: 'Please set width with a reasonable number.', // Opsional: "Silakan atur lebar dengan angka yang wajar."
   resolutionMode: 'Gunakan gambar resolusi tinggi',
   moreSetting:
-    'Pengaturan lebih rinci dapat ditemukan di pengaturan plugin `Ekspor Gambar`.',
+    'Pengaturan lebih rinci dapat ditemukan di pengaturan plugin `PaperShot`.',
   guide: 'Seret untuk Bergerak, gulir atau cubit untuk memperbesar/memperkecil, klik dua kali untuk mereset.',
   copyNotAllowed: 'format pdf tidak didukung untuk disalin',
   exportAll: 'Ekspor Catatan yang Dipilih',
   noMarkdownFile: 'Tidak ada berkas markdown di direktori saat ini',
   selectAll: 'Pilih Semua',
   setting: {
-    title: 'Ekspor Gambar',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Lebar gambar ekspor default',
       description:

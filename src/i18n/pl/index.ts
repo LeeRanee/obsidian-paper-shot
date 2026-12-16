@@ -22,14 +22,14 @@ const pl = {
   invalidWidth: 'Proszę ustawić rozsądną szerokość.',
   resolutionMode: 'Użyj obrazu o wyższej rozdzielczości',
   moreSetting:
-    'Więcej szczegółowych ustawień można znaleźć w ustawieniach wtyczki "Eksport obrazu".',
+    'Więcej szczegółowych ustawień można znaleźć w ustawieniach wtyczki "PaperShot".',
   guide: 'Przeciągnij, aby przesunąć, przewiń lub zaciśnij, aby przybliżyć/oddalić, podwójne kliknięcie, aby zresetować.',
   copyNotAllowed: 'format pdf nie jest obsługiwany do kopiowania',
   exportAll: 'Eksportuj wybrane notatki',
   noMarkdownFile: 'Brak plików markdown w bieżącym katalogu',
   selectAll: 'Zaznacz wszystko',
   setting: {
-    title: 'Eksport obrazu',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Domyślna szerokość eksportowanego obrazu',
       description:

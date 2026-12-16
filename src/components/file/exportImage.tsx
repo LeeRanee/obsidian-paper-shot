@@ -56,7 +56,7 @@ export default async function (
     await loadDocumentContent(app, el);
     
     try {
-      await copy(div.querySelector('.export-image-root')!, settings.resolutionMode, settings.format);
+      await copy(div.querySelector('.paper-shot-root')!, settings.resolutionMode, settings.format);
     } catch (e) {
       console.error(e);
       new Notice(L.copyFail());
@@ -93,7 +93,7 @@ export default async function (
     await loadDocumentContent(app, el);
     
     // 发布一个自定义事件，通知内容已加载完成
-    const loadedEvent = new CustomEvent("export-image-content-loaded");
+    const loadedEvent = new CustomEvent("paper-shot-content-loaded");
     window.document.dispatchEvent(loadedEvent);
     
     modal.onClose = () => {
@@ -136,20 +136,20 @@ async function loadDocumentContent(app: App, el: HTMLElement) {
         <style>
           /* 可以在这里添加更多自定义样式 */
           /* 修复列表缩进在渲染时的问题 */
-          .export-image-root .list-bullet {
+          .paper-shot-root .list-bullet {
               margin-left: -24px !important;
           }
-          .export-image-root .cm-formatting.cm-formatting-list.cm-formatting-list-ul.cm-list-1 {
+          .paper-shot-root .cm-formatting.cm-formatting-list.cm-formatting-list-ul.cm-list-1 {
               margin-left: 12px !important;
           }
-          .export-image-root .list-bullet:after {
+          .paper-shot-root .list-bullet:after {
               left: 10px !important;
           }
         </style>
       `;
       
       // 将div的HTML和样式组合起来
-      html = `<div class="export-image-root markdown-source-view mod-cm6 is-live-preview">
+      html = `<div class="paper-shot-root markdown-source-view mod-cm6 is-live-preview">
         ${cssStyles}
         ${tempDiv.innerHTML}
       </div>`;

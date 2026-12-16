@@ -99,7 +99,7 @@ export default class ExportImagePlugin extends Plugin {
     );
 
     this.addCommand({
-      id: 'export-image',
+      id: 'paper-shot',
       name: L.command(),
       checkCallback: (checking: boolean) => {
         // If checking is true, we're simply "checking" if the command can be run.
@@ -133,7 +133,7 @@ export default class ExportImagePlugin extends Plugin {
     });
 
     this.addCommand({
-      id: 'export-image-selection',
+      id: 'paper-shot-selection',
       name: L.exportSelectionImage(),
       editorCheckCallback: (checking: boolean, editor: Editor, view: MarkdownView) => {
         const file = view.file;

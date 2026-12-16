@@ -21,14 +21,14 @@ const fi = {
   invalidWidth: 'Aseta leveys järkevällä numerolla.',
   resolutionMode: 'Käytä korkearesoluutioista kuvaa',
   moreSetting:
-    'Tarkemmat asetukset löytyvät `Vie kuva` -laajennuksen asetuksista.',
+    'Tarkemmat asetukset löytyvät `PaperShot` -laajennuksen asetuksista.',
   guide: 'Raahaa liikuttaaksesi, vieritä tai nipistä zoomataksesi, kaksoisnapsauta nollataksesi.',
   copyNotAllowed: 'pdf-muotoa ei tueta kopiointiin',
   exportAll: 'Vie valitut muistiinpanot',
   noMarkdownFile: 'Nykyisessä hakemistossa ei ole markdown-tiedostoja',
   selectAll: 'Valitse kaikki',
   setting: {
-    title: 'Vie kuva',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Oletus vietävän kuvan leveys',
       description:

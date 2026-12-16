@@ -21,14 +21,14 @@ const no = {
   invalidWidth: 'Vennligst sett bredden til et rimelig tall.',
   resolutionMode: 'Bruk bilde med høyere oppløsning',
   moreSetting:
-    'Mer detaljerte innstillinger finnes i `Eksporter bilde` plugin-innstillinger.',
+    'Mer detaljerte innstillinger finnes i `PaperShot` plugin-innstillinger.',
   guide: 'Dra for å flytte, rull eller knip for å zoome inn/ut, dobbeltklikk for å tilbakestille.',
   copyNotAllowed: 'pdf formatet støttes ikke for kopiering',
   exportAll: 'Eksporter valgte notater',
   noMarkdownFile: 'Ingen markdown-filer i gjeldende katalog',
   selectAll: 'Velg alle',
   setting: {
-    title: 'Eksporter bilde',
+    title: 'PaperShot',
     imageWidth: {
       label: 'Standard eksportbredde for bilde',
       description:

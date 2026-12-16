@@ -212,10 +212,10 @@ const ModalContent: FC<{
       setIsLoading(false);
     };
     
-    window.document.addEventListener("export-image-content-loaded", handleContentLoaded);
+    window.document.addEventListener("paper-shot-content-loaded", handleContentLoaded);
     
     return () => {
-      window.document.removeEventListener("export-image-content-loaded", handleContentLoaded);
+      window.document.removeEventListener("paper-shot-content-loaded", handleContentLoaded);
     };
   }, [markdownEl]);
 
@@ -344,9 +344,9 @@ const ModalContent: FC<{
   }, [root, formData.format, formData.resolutionMode, formData.split, app, title]);
 
   return (
-    <div className='export-image-preview-root'>
-      <div className='export-image-preview-main'>
-        <div className='export-image-preview-left'>
+    <div className='paper-shot-preview-root'>
+      <div className='paper-shot-preview-main'>
+        <div className='paper-shot-preview-left'>
           <FormItems
             formSchema={formSchema}
             update={setFormData}
@@ -361,9 +361,9 @@ const ModalContent: FC<{
           </div>}
           <div className='info-text'>{L.moreSetting()}</div>
         </div>
-        <div className='export-image-preview-right'>
+        <div className='paper-shot-preview-right'>
           <div
-            className='export-image-preview-out'
+            className='paper-shot-preview-out'
             ref={previewOutRef}
             style={{
               height: mainHeight,
@@ -371,9 +371,9 @@ const ModalContent: FC<{
             }}
           >
             {isLoading ? (
-              <div className="export-image-loading">
-                <div className="export-image-loading-spinner"></div>
-                <div className="export-image-loading-text">{L.loading()}</div>
+              <div className="paper-shot-loading">
+                <div className="paper-shot-loading-spinner"></div>
+                <div className="paper-shot-loading-text">{L.loading()}</div>
               </div>
             ) : (
               <TransformWrapper
@@ -424,7 +424,7 @@ const ModalContent: FC<{
           <div className='info-text'>{L.guide()}</div>
         </div>
       </div>
-      <div className='export-image-preview-actions'>
+      <div className='paper-shot-preview-actions'>
         {pages === 1 && (
           <div>
             <button onClick={handleCopy} disabled={processing || !allowCopy || isLoading}>
