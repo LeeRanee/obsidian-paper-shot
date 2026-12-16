@@ -107,10 +107,3 @@
 
 - [dom-to-image](https://github.com/tsayen/dom-to-image) & [dom-to-image-more](https://github.com/1904labs/dom-to-image-more)。本仓库借鉴了 [dom-to-image-more](https://github.com/1904labs/dom-to-image-more) 中的大量代码。这个优秀的库帮助我从 DOM 生成图片。
 
-## 我的其他 Obsidian 插件
-
-- [Markdown Media Card](https://github.com/zhouhua/obsidian-markdown-media-card)
-- [vConsole](https://github.com/zhouhua/obsidian-vconsole)
-- [POWER MODE](https://github.com/zhouhua/obsidian-power-mode)
-- [Another Sticky Headings](https://github.com/zhouhua/obsidian-sticky-headings)
-- [PopKit](https://github.com/zhouhua/obsidian-popkit)

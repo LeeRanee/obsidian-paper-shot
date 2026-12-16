@@ -107,10 +107,3 @@ To help experienced users write their own CSS styles, here is the combined DOM s
 
 - [dom-to-image](https://github.com/tsayen/dom-to-image) & [dom-to-image-more](https://github.com/1904labs/dom-to-image-more). This repo borrows lots of code from [dom-to-image-more](https://github.com/1904labs/dom-to-image-more). The amazing lib helps me generate images from dom.
 
-## My Other Obsidian Plugins
-
-- [Markdown Media Card](https://github.com/zhouhua/obsidian-markdown-media-card)
-- [vConsole](https://github.com/zhouhua/obsidian-vconsole)
-- [POWER MODE](https://github.com/zhouhua/obsidian-power-mode)
-- [Another Sticky Headings](https://github.com/zhouhua/obsidian-sticky-headings)
-- [PopKit](https://github.com/zhouhua/obsidian-popkit)
