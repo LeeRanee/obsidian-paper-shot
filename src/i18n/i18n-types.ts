@@ -331,6 +331,19 @@ type RootTranslation = {
 				 * N​o​ ​p​r​o​p​e​r​t​y​ ​c​a​r​d​ ​w​i​l​l​ ​b​e​ ​s​h​o​w​n​ ​w​h​e​n​ ​n​o​t​h​i​n​g​ ​i​s​ ​s​e​l​e​c​t​e​d​.
 				 */
 				hint: string
+				/**
+				 * E​m​p​t​y
+				 */
+				emptyBadge: string
+				/**
+				 * T​h​i​s​ ​p​r​o​p​e​r​t​y​ ​h​a​s​ ​n​o​ ​v​a​l​u​e​ ​t​o​ ​d​i​s​p​l​a​y
+				 */
+				emptyValueHint: string
+				/**
+				 * T​h​e​s​e​ ​p​r​o​p​e​r​t​i​e​s​ ​h​a​v​e​ ​n​o​ ​v​a​l​u​e​ ​i​n​ ​t​h​i​s​ ​n​o​t​e​ ​a​n​d​ ​w​i​l​l​ ​n​o​t​ ​b​e​ ​s​h​o​w​n​:​ ​{​f​i​e​l​d​s​}
+				 * @param {unknown} fields
+				 */
+				emptySelected: RequiredParams<'fields'>
 			}
 		}
 		format: {
@@ -853,6 +866,18 @@ export type TranslationFunctions = {
 				 * No property card will be shown when nothing is selected.
 				 */
 				hint: () => LocalizedString
+				/**
+				 * Empty
+				 */
+				emptyBadge: () => LocalizedString
+				/**
+				 * This property has no value to display
+				 */
+				emptyValueHint: () => LocalizedString
+				/**
+				 * These properties have no value in this note and will not be shown: {fields}
+				 */
+				emptySelected: (arg: { fields: unknown }) => LocalizedString
 			}
 		}
 		format: {

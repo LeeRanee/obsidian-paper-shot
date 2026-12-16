@@ -3,6 +3,22 @@ import { type FrontMatterCache } from 'obsidian';
 
 const INTERNAL_KEYS = new Set(['cssclasses', 'cssclass', 'position']);
 
+export function isEmptyPropertyValue(value: unknown): boolean {
+  if (value === null || value === undefined) {
+    return true;
+  }
+  if (typeof value === 'string') {
+    return value.trim() === '';
+  }
+  if (Array.isArray(value)) {
+    return value.length === 0 || value.every(item => isEmptyPropertyValue(item));
+  }
+  if (typeof value === 'object') {
+    return Object.keys(value as Record<string, unknown>).length === 0;
+  }
+  return false;
+}
+
 export function parsePropertyFields(fields?: string): string[] {
   if (!fields) {
     return [];
@@ -98,12 +114,7 @@ const PropertyCard: FC<{
         return null;
       }
       const value = frontmatter[key];
-      if (
-        value === null
-        || value === undefined
-        || value === ''
-        || (Array.isArray(value) && value.length === 0)
-      ) {
+      if (isEmptyPropertyValue(value)) {
         return null;
       }
       return { key, value };

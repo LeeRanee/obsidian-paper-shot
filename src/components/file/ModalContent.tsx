@@ -8,7 +8,7 @@ import { copy, save, saveAll } from '../../utils/capture';
 import L from '../../L';
 import Target, { type TargetRef } from '../common/Target';
 import FormItems from '../common/form/FormItems';
-import { parsePropertyFields } from '../common/PropertyCard';
+import { isEmptyPropertyValue, parsePropertyFields } from '../common/PropertyCard';
 
 const basicSchema: FormSchema<ISettings> = [
   {
@@ -398,7 +398,18 @@ const ModalContent: FC<{
     );
   }, [frontmatter]);
 
+  const propertyEntries = useMemo(() => propertyKeys.map(key => ({
+    key,
+    empty: isEmptyPropertyValue(frontmatter?.[key]),
+  })), [propertyKeys, frontmatter]);
+
   const selectedPropertyKeys = parsePropertyFields(formData.metadataCard?.fields);
+  const unavailableSelectedKeys = selectedPropertyKeys.filter(selected => {
+    const entry = propertyEntries.find(
+      item => item.key.toLowerCase() === selected.toLowerCase(),
+    );
+    return !entry || entry.empty;
+  });
 
   const togglePropertyKey = useCallback((key: string) => {
     const current = parsePropertyFields(formData.metadataCard?.fields);
@@ -445,20 +456,32 @@ const ModalContent: FC<{
                   <div className='setting-item-description'>
                     {L.setting.metadataCard.picker.description()}
                   </div>
-                  {propertyKeys.length > 0 ? (
+                  {propertyEntries.length > 0 ? (
                     <div className='paper-shot-property-chips'>
-                      {propertyKeys.map(key => {
-                        const selected = selectedPropertyKeys.some(
+                      {propertyEntries.map(({ key, empty }) => {
+                        const selected = !empty && selectedPropertyKeys.some(
                           item => item.toLowerCase() === key.toLowerCase(),
                         );
                         return (
                           <button
                             key={key}
                             type='button'
-                            className={'paper-shot-property-chip' + (selected ? ' is-selected' : '')}
+                            disabled={empty}
+                            aria-disabled={empty}
+                            title={empty ? L.setting.metadataCard.picker.emptyValueHint() : undefined}
+                            className={
+                              'paper-shot-property-chip'
+                              + (selected ? ' is-selected' : '')
+                              + (empty ? ' is-empty' : '')
+                            }
                             onClick={() => togglePropertyKey(key)}
                           >
                             {key}
+                            {empty && (
+                              <span className='paper-shot-property-chip-badge'>
+                                {L.setting.metadataCard.picker.emptyBadge()}
+                              </span>
+                            )}
                           </button>
                         );
                       })}
@@ -471,6 +494,13 @@ const ModalContent: FC<{
                   {propertyKeys.length > 0 && selectedPropertyKeys.length === 0 && (
                     <div className='paper-shot-property-picker-hint'>
                       {L.setting.metadataCard.picker.hint()}
+                    </div>
+                  )}
+                  {unavailableSelectedKeys.length > 0 && (
+                    <div className='paper-shot-property-picker-hint is-warning'>
+                      {L.setting.metadataCard.picker.emptySelected({
+                        fields: unavailableSelectedKeys.join(', '),
+                      })}
                     </div>
                   )}
                 </div>

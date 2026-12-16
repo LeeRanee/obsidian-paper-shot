@@ -683,3 +683,30 @@ If your plugin does not need CSS, delete this file.
     min-height: 280px;
   }
 }
+
+
+.paper-shot-property-chip.is-empty {
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.paper-shot-property-chip.is-empty:hover {
+  background: transparent;
+}
+
+.paper-shot-property-chip-badge {
+  margin-left: 5px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.paper-shot-property-picker-hint.is-warning {
+  color: var(--text-warning, var(--text-muted));
+}

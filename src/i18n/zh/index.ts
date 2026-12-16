@@ -100,6 +100,9 @@ const zh = {
         description: '点击属性即可加入或移除，顺序即展示顺序。',
         empty: '当前笔记没有可展示的属性',
         hint: '未选择任何属性时不会显示属性卡片。',
+        emptyBadge: '空',
+        emptyValueHint: '该属性没有值，无法展示',
+        emptySelected: '以下属性在当前笔记中没有值，不会显示：{fields}',
       },
     },
     format: {

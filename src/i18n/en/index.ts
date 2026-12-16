@@ -102,6 +102,9 @@ const en = {
         description: 'Click a property to add or remove it; the order shown is the display order.',
         empty: 'This note has no displayable properties',
         hint: 'No property card will be shown when nothing is selected.',
+        emptyBadge: 'Empty',
+        emptyValueHint: 'This property has no value to display',
+        emptySelected: 'These properties have no value in this note and will not be shown: {fields}',
       },
     },
     format: {
