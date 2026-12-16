@@ -2,13 +2,13 @@
 
 <center>
 
-![PaperShot](https://socialify.git.ci/zhouhua/obsidian-export-image/image?custom_description=Easily+convert+your+article+to+image&description=1&font=KoHo&language=1&logo=https%3A%2F%2Fobsidian.md%2Fimages%2Fobsidian-logo-gradient.svg&name=1&owner=1&pattern=Charlie+Brown&stargazers=1&theme=Auto)
+![PaperShot](https://socialify.git.ci/LeeRanee/obsidian-export-image/image?custom_description=Easily+convert+your+article+to+image&description=1&font=KoHo&language=1&logo=https%3A%2F%2Fobsidian.md%2Fimages%2Fobsidian-logo-gradient.svg&name=1&owner=1&pattern=Charlie+Brown&stargazers=1&theme=Auto)
 
 </center>
 
 # Obsidian PaperShot Plugin
 
-![GitHub Release](https://img.shields.io/github/v/release/zhouhua/obsidian-export-image?include_prereleases&style=flat) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/zhouhua/obsidian-export-image/total?style=flat)
+![GitHub Release](https://img.shields.io/github/v/release/LeeRanee/obsidian-export-image?include_prereleases&style=flat) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/LeeRanee/obsidian-export-image/total?style=flat)
 
 This Obsidian plugin can easily help you export any article as an image.
 
@@ -95,11 +95,11 @@ To help experienced users write their own CSS styles, here is the combined DOM s
 
 ## Star History
 
-<a href="https://star-history.com/#zhouhua/obsidian-export-image&Date">
+<a href="https://star-history.com/#LeeRanee/obsidian-export-image&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zhouhua/obsidian-export-image&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=zhouhua/obsidian-export-image&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=zhouhua/obsidian-export-image&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=LeeRanee/obsidian-export-image&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=LeeRanee/obsidian-export-image&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=LeeRanee/obsidian-export-image&type=Date" />
  </picture>
 </a>
 
