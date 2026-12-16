@@ -71,7 +71,31 @@ const zh = {
         '设置分辨模式，使用 1x、2x、3x、4x 分辨率图片。启用后，图片会显示得更清晰，在高 PPI 屏幕上体验更好，如智能手机。但缺点是图片文件大小会变大。',
     },
     metadata: {
-      label: '显示 metadata',
+      label: '显示全部原始属性（Obsidian 样式）',
+    },
+    metadataCard: {
+      label: '属性卡片（选择性展示）',
+      description: '选择性展示笔记属性，并按卡片或胶囊样式排版。',
+      fields: {
+        label: '要展示的属性',
+        description: '填写属性名，用逗号分隔，例如：source, author。留空则不展示任何属性。',
+      },
+      position: {
+        label: '显示位置',
+        top: '标题下方',
+        bottom: '正文末尾',
+      },
+      style: {
+        label: '排版样式',
+        card: '卡片',
+        inline: '胶囊标签',
+      },
+      picker: {
+        label: '从当前笔记选择属性',
+        description: '点击属性即可加入或移除，顺序即展示顺序。',
+        empty: '当前笔记没有可展示的属性',
+        hint: '未选择任何属性时不会显示属性卡片。',
+      },
     },
     format: {
       title: '输出文件格式',

@@ -73,7 +73,31 @@ const en = {
       description: 'Set resolution mode, using 1x, 2x, 3x, 4x resolution images. When enabled, images will appear sharper, with a better experience on high PPI screens like smartphones. The downside is that the image file size will increase.',
     },
     metadata: {
-      label: 'Show metadata',
+      label: 'Show all raw properties (Obsidian style)',
+    },
+    metadataCard: {
+      label: 'Property card (selective display)',
+      description: 'Selectively display note properties on the exported image with a polished layout.',
+      fields: {
+        label: 'Properties to show',
+        description: 'Enter property names separated by commas, e.g. source, author. Leave empty to show nothing.',
+      },
+      position: {
+        label: 'Display position',
+        top: 'Below title',
+        bottom: 'End of content',
+      },
+      style: {
+        label: 'Layout style',
+        card: 'Card',
+        inline: 'Inline pills',
+      },
+      picker: {
+        label: 'Pick properties from this note',
+        description: 'Click a property to add or remove it; the order shown is the display order.',
+        empty: 'This note has no displayable properties',
+        hint: 'No property card will be shown when nothing is selected.',
+      },
     },
     format: {
       title: 'Output file format',

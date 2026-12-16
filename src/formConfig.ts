@@ -97,6 +97,39 @@ export const createSettingConfig = async (app: App): Promise<SettingItem[]> => {
       type: 'toggle',
     },
     {
+      id: 'metadataCard.enable',
+      label: L.setting.metadataCard.label(),
+      description: L.setting.metadataCard.description(),
+      type: 'toggle',
+    },
+    {
+      id: 'metadataCard.fields',
+      label: L.setting.metadataCard.fields.label(),
+      description: L.setting.metadataCard.fields.description(),
+      type: 'text',
+      show: (settings) => settings.metadataCard.enable,
+    },
+    {
+      id: 'metadataCard.position',
+      label: L.setting.metadataCard.position.label(),
+      type: 'dropdown',
+      options: [
+        { value: 'top', text: L.setting.metadataCard.position.top() },
+        { value: 'bottom', text: L.setting.metadataCard.position.bottom() },
+      ],
+      show: (settings) => settings.metadataCard.enable,
+    },
+    {
+      id: 'metadataCard.style',
+      label: L.setting.metadataCard.style.label(),
+      type: 'dropdown',
+      options: [
+        { value: 'card', text: L.setting.metadataCard.style.card() },
+        { value: 'inline', text: L.setting.metadataCard.style.inline() },
+      ],
+      show: (settings) => settings.metadataCard.enable,
+    },
+    {
       id: 'resolutionMode',
       label: L.setting.resolutionMode.label(),
       description: L.setting.resolutionMode.description(),

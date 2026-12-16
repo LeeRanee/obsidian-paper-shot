@@ -11,9 +11,11 @@ export type Locales =
 	| 'de'
 	| 'en'
 	| 'es'
+	| 'fi'
 	| 'fr'
 	| 'hu'
 	| 'id'
+	| 'it'
 	| 'ja'
 	| 'ko'
 	| 'ms'
@@ -65,7 +67,7 @@ type RootTranslation = {
 	save: string
 	/**
 	 * E​x​p​o​r​t​ ​a​n​d​ ​s​a​v​e​ ​t​h​e​ ​i​m​a​g​e​ ​a​s​ ​{​f​i​l​e​P​a​t​h​}​.
-	 * @param {string} filePath
+	 * @param {unknown} filePath
 	 */
 	saveSuccess: RequiredParams<'filePath'>
 	/**
@@ -105,11 +107,11 @@ type RootTranslation = {
 	 */
 	invalidWidth: string
 	/**
-	 * 分辨率模式
+	 * U​s​e​ ​r​e​s​o​l​u​t​i​o​n​ ​i​m​a​g​e
 	 */
 	resolutionMode: string
 	/**
-	 * M​o​r​e​ ​d​e​t​a​i​l​e​d​ ​s​e​t​t​i​n​g​s​ ​c​a​n​ ​b​e​ ​f​o​u​n​d​ ​i​n​ ​t​h​e​ ​`​E​x​p​o​r​t​ ​I​m​a​g​e​`​ ​p​l​u​g​i​n​ ​s​e​t​t​i​n​g​s​.
+	 * M​o​r​e​ ​d​e​t​a​i​l​e​d​ ​s​e​t​t​i​n​g​s​ ​c​a​n​ ​b​e​ ​f​o​u​n​d​ ​i​n​ ​t​h​e​ ​`​P​a​p​e​r​S​h​o​t​`​ ​p​l​u​g​i​n​ ​s​e​t​t​i​n​g​s​.
 	 */
 	moreSetting: string
 	/**
@@ -134,7 +136,7 @@ type RootTranslation = {
 	selectAll: string
 	setting: {
 		/**
-		 * E​x​p​o​r​t​ ​I​m​a​g​e
+		 * P​a​p​e​r​S​h​o​t
 		 */
 		title: string
 		imageWidth: {
@@ -143,7 +145,7 @@ type RootTranslation = {
 			 */
 			label: string
 			/**
-			 * S​e​t​ ​t​h​e​ ​w​i​d​t​h​ ​o​f​ ​t​h​e​ ​e​x​p​o​r​t​e​d​ ​i​m​a​g​e​ ​i​n​ ​p​i​x​e​l​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ 6​4​0​p​x​.
+			 * S​e​t​ ​t​h​e​ ​w​i​d​t​h​ ​o​f​ ​t​h​e​ ​e​x​p​o​r​t​e​d​ ​i​m​a​g​e​ ​i​n​ ​p​i​x​e​l​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ ​6​4​0​p​x​.
 			 */
 			description: string
 		}
@@ -153,7 +155,7 @@ type RootTranslation = {
 			 */
 			title: string
 			/**
-			 * S​e​t​ ​p​a​d​d​i​n​g​ ​f​o​r​ ​t​h​e​ ​e​x​p​o​r​t​e​d​ ​i​m​a​g​e​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ 6​p​x​ ​f​o​r​ ​a​l​l​ ​s​i​d​e​s​.
+			 * S​e​t​ ​p​a​d​d​i​n​g​ ​f​o​r​ ​t​h​e​ ​e​x​p​o​r​t​e​d​ ​i​m​a​g​e​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ ​6​p​x​ ​f​o​r​ ​a​l​l​ ​s​i​d​e​s​.
 			 */
 			description: string
 			/**
@@ -210,7 +212,7 @@ type RootTranslation = {
 				 */
 				label: string
 				/**
-				 * S​e​t​ ​t​h​e​ ​h​e​i​g​h​t​ ​o​f​ ​e​a​c​h​ ​s​p​l​i​t​ ​i​m​a​g​e​ ​i​n​ ​p​i​x​e​l​s​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ 1​0​0​0​p​x​.
+				 * S​e​t​ ​t​h​e​ ​h​e​i​g​h​t​ ​o​f​ ​e​a​c​h​ ​s​p​l​i​t​ ​i​m​a​g​e​ ​i​n​ ​p​i​x​e​l​s​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ ​1​0​0​0​p​x​.
 				 */
 				description: string
 			}
@@ -220,7 +222,7 @@ type RootTranslation = {
 				 */
 				label: string
 				/**
-				 * S​e​t​ ​t​h​e​ ​o​v​e​r​l​a​p​ ​b​e​t​w​e​e​n​ ​a​d​j​a​c​e​n​t​ ​s​p​l​i​t​ ​i​m​a​g​e​s​ ​t​o​ ​p​r​e​v​e​n​t​ ​c​o​n​t​e​n​t​ ​f​r​o​m​ ​b​e​i​n​g​ ​c​u​t​ ​o​f​f​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ 4​0​p​x​.
+				 * S​e​t​ ​t​h​e​ ​o​v​e​r​l​a​p​ ​b​e​t​w​e​e​n​ ​a​d​j​a​c​e​n​t​ ​s​p​l​i​t​ ​i​m​a​g​e​s​ ​t​o​ ​p​r​e​v​e​n​t​ ​c​o​n​t​e​n​t​ ​f​r​o​m​ ​b​e​i​n​g​ ​c​u​t​ ​o​f​f​.​ ​T​h​e​ ​d​e​f​a​u​l​t​ ​i​s​ ​4​0​p​x​.
 				 */
 				description: string
 			}
@@ -237,19 +239,85 @@ type RootTranslation = {
 		}
 		resolutionMode: {
 			/**
-			 * E​n​a​b​l​e​ ​2​x​ ​r​e​s​o​l​u​t​i​o​n​ ​i​m​a​g​e
+			 * R​e​s​o​l​u​t​i​o​n​ ​m​o​d​e​ ​i​m​a​g​e
 			 */
 			label: string
 			/**
-			 * S​e​t​ ​w​h​e​t​h​e​r​ ​t​o​ ​e​n​a​b​l​e​ ​2​x​ ​r​e​s​o​l​u​t​i​o​n​ ​i​m​a​g​e​.​ ​I​m​a​g​e​s​ ​w​i​t​h​ ​2​x​ ​r​e​s​o​l​u​t​i​o​n​ ​w​i​l​l​ ​a​p​p​e​a​r​ ​s​h​a​r​p​e​r​ ​a​n​d​ ​p​r​o​v​i​d​e​ ​a​ ​b​e​t​t​e​r​ ​e​x​p​e​r​i​e​n​c​e​ ​o​n​ ​h​i​g​h​ ​P​P​I​ ​s​c​r​e​e​n​s​,​ ​s​u​c​h​ ​a​s​ ​t​h​o​s​e​ ​o​n​ ​s​m​a​r​t​p​h​o​n​e​s​.​ ​H​o​w​e​v​e​r​,​ ​t​h​e​ ​d​o​w​n​s​i​d​e​ ​i​s​ ​t​h​a​t​ ​t​h​e​ ​f​i​l​e​ ​s​i​z​e​ ​o​f​ ​t​h​e​ ​i​m​a​g​e​s​ ​i​s​ ​l​a​r​g​e​r​.
+			 * S​e​t​ ​r​e​s​o​l​u​t​i​o​n​ ​m​o​d​e​,​ ​u​s​i​n​g​ ​1​x​,​ ​2​x​,​ ​3​x​,​ ​4​x​ ​r​e​s​o​l​u​t​i​o​n​ ​i​m​a​g​e​s​.​ ​W​h​e​n​ ​e​n​a​b​l​e​d​,​ ​i​m​a​g​e​s​ ​w​i​l​l​ ​a​p​p​e​a​r​ ​s​h​a​r​p​e​r​,​ ​w​i​t​h​ ​a​ ​b​e​t​t​e​r​ ​e​x​p​e​r​i​e​n​c​e​ ​o​n​ ​h​i​g​h​ ​P​P​I​ ​s​c​r​e​e​n​s​ ​l​i​k​e​ ​s​m​a​r​t​p​h​o​n​e​s​.​ ​T​h​e​ ​d​o​w​n​s​i​d​e​ ​i​s​ ​t​h​a​t​ ​t​h​e​ ​i​m​a​g​e​ ​f​i​l​e​ ​s​i​z​e​ ​w​i​l​l​ ​i​n​c​r​e​a​s​e​.
 			 */
 			description: string
 		}
 		metadata: {
 			/**
-			 * S​h​o​w​ ​m​e​t​a​d​a​t​a
+			 * S​h​o​w​ ​a​l​l​ ​r​a​w​ ​p​r​o​p​e​r​t​i​e​s​ ​(​O​b​s​i​d​i​a​n​ ​s​t​y​l​e​)
 			 */
 			label: string
+		}
+		metadataCard: {
+			/**
+			 * P​r​o​p​e​r​t​y​ ​c​a​r​d​ ​(​s​e​l​e​c​t​i​v​e​ ​d​i​s​p​l​a​y​)
+			 */
+			label: string
+			/**
+			 * S​e​l​e​c​t​i​v​e​l​y​ ​d​i​s​p​l​a​y​ ​n​o​t​e​ ​p​r​o​p​e​r​t​i​e​s​ ​o​n​ ​t​h​e​ ​e​x​p​o​r​t​e​d​ ​i​m​a​g​e​ ​w​i​t​h​ ​a​ ​p​o​l​i​s​h​e​d​ ​l​a​y​o​u​t​.
+			 */
+			description: string
+			fields: {
+				/**
+				 * P​r​o​p​e​r​t​i​e​s​ ​t​o​ ​s​h​o​w
+				 */
+				label: string
+				/**
+				 * E​n​t​e​r​ ​p​r​o​p​e​r​t​y​ ​n​a​m​e​s​ ​s​e​p​a​r​a​t​e​d​ ​b​y​ ​c​o​m​m​a​s​,​ ​e​.​g​.​ ​s​o​u​r​c​e​,​ ​a​u​t​h​o​r​.​ ​L​e​a​v​e​ ​e​m​p​t​y​ ​t​o​ ​s​h​o​w​ ​n​o​t​h​i​n​g​.
+				 */
+				description: string
+			}
+			position: {
+				/**
+				 * D​i​s​p​l​a​y​ ​p​o​s​i​t​i​o​n
+				 */
+				label: string
+				/**
+				 * B​e​l​o​w​ ​t​i​t​l​e
+				 */
+				top: string
+				/**
+				 * E​n​d​ ​o​f​ ​c​o​n​t​e​n​t
+				 */
+				bottom: string
+			}
+			style: {
+				/**
+				 * L​a​y​o​u​t​ ​s​t​y​l​e
+				 */
+				label: string
+				/**
+				 * C​a​r​d
+				 */
+				card: string
+				/**
+				 * I​n​l​i​n​e​ ​p​i​l​l​s
+				 */
+				inline: string
+			}
+			picker: {
+				/**
+				 * P​i​c​k​ ​p​r​o​p​e​r​t​i​e​s​ ​f​r​o​m​ ​t​h​i​s​ ​n​o​t​e
+				 */
+				label: string
+				/**
+				 * C​l​i​c​k​ ​a​ ​p​r​o​p​e​r​t​y​ ​t​o​ ​a​d​d​ ​o​r​ ​r​e​m​o​v​e​ ​i​t​;​ ​t​h​e​ ​o​r​d​e​r​ ​s​h​o​w​n​ ​i​s​ ​t​h​e​ ​d​i​s​p​l​a​y​ ​o​r​d​e​r​.
+				 */
+				description: string
+				/**
+				 * T​h​i​s​ ​n​o​t​e​ ​h​a​s​ ​n​o​ ​d​i​s​p​l​a​y​a​b​l​e​ ​p​r​o​p​e​r​t​i​e​s
+				 */
+				empty: string
+				/**
+				 * N​o​ ​p​r​o​p​e​r​t​y​ ​c​a​r​d​ ​w​i​l​l​ ​b​e​ ​s​h​o​w​n​ ​w​h​e​n​ ​n​o​t​h​i​n​g​ ​i​s​ ​s​e​l​e​c​t​e​d​.
+				 */
+				hint: string
+			}
 		}
 		format: {
 			/**
@@ -261,19 +329,19 @@ type RootTranslation = {
 			 */
 			description: string
 			/**
-			 * .​p​n​g​ ​-​ ​d​e​f​a​u​l​t
+			 * p​n​g​ ​-​ ​d​e​f​a​u​l​t
 			 */
 			png0: string
 			/**
-			 * .​p​n​g​ ​-​ ​t​r​a​n​s​p​a​r​e​n​t​ ​b​a​c​k​g​r​o​u​n​d​ ​i​m​a​g​e
+			 * p​n​g​ ​-​ ​e​x​p​o​r​t​ ​t​r​a​n​s​p​a​r​e​n​t​ ​b​a​c​k​g​r​o​u​n​d​ ​i​m​a​g​e
 			 */
 			png1: string
 			/**
-			 * .​j​p​g​ ​-​ ​j​p​g​ ​f​o​r​m​a​t​ ​i​m​a​g​e
+			 * j​p​g​ ​-​ ​e​x​p​o​r​t​ ​j​p​g​ ​i​m​a​g​e
 			 */
 			jpg: string
 			/**
-			 * .​p​d​f​ ​-​ ​s​i​n​g​l​e​ ​p​a​g​e​ ​p​d​f
+			 * p​d​f​ ​-​ ​e​x​p​o​r​t​ ​s​i​n​g​l​e​ ​p​a​g​e​ ​p​d​f
 			 */
 			pdf: string
 		}
@@ -311,7 +379,7 @@ type RootTranslation = {
 			 */
 			name: string
 			/**
-			 * W​h​e​r​e​ ​t​o​ ​d​i​s​p​l​a​y
+			 * D​i​s​p​l​a​y​ ​p​o​s​i​t​i​o​n
 			 */
 			position: string
 			/**
@@ -319,7 +387,7 @@ type RootTranslation = {
 			 */
 			remark: string
 			/**
-			 * A​l​i​g​n
+			 * A​l​i​g​n​m​e​n​t
 			 */
 			align: string
 			/**
@@ -338,7 +406,7 @@ type RootTranslation = {
 				 */
 				label: string
 				/**
-				 * E​n​a​b​l​e​ ​w​a​t​e​r​m​a​r​k​,​ ​s​u​p​p​o​r​t​t​i​n​g​ ​t​e​x​t​ ​w​a​t​e​r​m​a​r​k​ ​a​n​d​ ​i​m​a​g​e​ ​w​a​t​e​r​m​a​r​k​.
+				 * E​n​a​b​l​e​ ​w​a​t​e​r​m​a​r​k​,​ ​s​u​p​p​o​r​t​i​n​g​ ​t​e​x​t​ ​w​a​t​e​r​m​a​r​k​ ​a​n​d​ ​i​m​a​g​e​ ​w​a​t​e​r​m​a​r​k​.
 				 */
 				description: string
 			}
@@ -362,7 +430,7 @@ type RootTranslation = {
 			}
 			text: {
 				/**
-				 * T​e​x​t​ ​c​o​n​t​e​n​t
+				 * W​a​t​e​r​m​a​r​k​ ​t​e​x​t​ ​c​o​n​t​e​n​t
 				 */
 				content: string
 				/**
@@ -385,7 +453,7 @@ type RootTranslation = {
 					 */
 					upload: string
 					/**
-					 * S​e​l​e​c​t​ ​f​r​o​m​ ​v​a​u​l​t
+					 * S​e​l​e​c​t​ ​f​r​o​m​ ​c​u​r​r​e​n​t​ ​v​a​u​l​t
 					 */
 					select: string
 				}
@@ -416,7 +484,7 @@ type RootTranslation = {
 			y: string
 		}
 		/**
-		 * W​a​t​e​r​m​a​r​k​ ​p​r​e​v​i​e​w
+		 * W​a​t​e​r​m​a​r​k​ ​e​f​f​e​c​t​ ​p​r​e​v​i​e​w
 		 */
 		preview: string
 		/**
@@ -509,7 +577,7 @@ export type TranslationFunctions = {
 	/**
 	 * Export and save the image as {filePath}.
 	 */
-	saveSuccess: (arg: { filePath: string }) => LocalizedString
+	saveSuccess: (arg: { filePath: unknown }) => LocalizedString
 	/**
 	 * Failed to save the image
 	 */
@@ -547,11 +615,11 @@ export type TranslationFunctions = {
 	 */
 	invalidWidth: () => LocalizedString
 	/**
-	 * Enable 2x resolution image
+	 * Use resolution image
 	 */
 	resolutionMode: () => LocalizedString
 	/**
-	 * More detailed settings can be found in the `Export Image` plugin settings.
+	 * More detailed settings can be found in the `PaperShot` plugin settings.
 	 */
 	moreSetting: () => LocalizedString
 	/**
@@ -576,7 +644,7 @@ export type TranslationFunctions = {
 	selectAll: () => LocalizedString
 	setting: {
 		/**
-		 * Export Image
+		 * PaperShot
 		 */
 		title: () => LocalizedString
 		imageWidth: {
@@ -679,19 +747,85 @@ export type TranslationFunctions = {
 		}
 		resolutionMode: {
 			/**
-			 * Enable 2x resolution image
+			 * Resolution mode image
 			 */
 			label: () => LocalizedString
 			/**
-			 * Set whether to enable 2x resolution image. Images with 2x resolution will appear sharper and provide a better experience on high PPI screens, such as those on smartphones. However, the downside is that the file size of the images is larger.
+			 * Set resolution mode, using 1x, 2x, 3x, 4x resolution images. When enabled, images will appear sharper, with a better experience on high PPI screens like smartphones. The downside is that the image file size will increase.
 			 */
 			description: () => LocalizedString
 		}
 		metadata: {
 			/**
-			 * Show metadata
+			 * Show all raw properties (Obsidian style)
 			 */
 			label: () => LocalizedString
+		}
+		metadataCard: {
+			/**
+			 * Property card (selective display)
+			 */
+			label: () => LocalizedString
+			/**
+			 * Selectively display note properties on the exported image with a polished layout.
+			 */
+			description: () => LocalizedString
+			fields: {
+				/**
+				 * Properties to show
+				 */
+				label: () => LocalizedString
+				/**
+				 * Enter property names separated by commas, e.g. source, author. Leave empty to show nothing.
+				 */
+				description: () => LocalizedString
+			}
+			position: {
+				/**
+				 * Display position
+				 */
+				label: () => LocalizedString
+				/**
+				 * Below title
+				 */
+				top: () => LocalizedString
+				/**
+				 * End of content
+				 */
+				bottom: () => LocalizedString
+			}
+			style: {
+				/**
+				 * Layout style
+				 */
+				label: () => LocalizedString
+				/**
+				 * Card
+				 */
+				card: () => LocalizedString
+				/**
+				 * Inline pills
+				 */
+				inline: () => LocalizedString
+			}
+			picker: {
+				/**
+				 * Pick properties from this note
+				 */
+				label: () => LocalizedString
+				/**
+				 * Click a property to add or remove it; the order shown is the display order.
+				 */
+				description: () => LocalizedString
+				/**
+				 * This note has no displayable properties
+				 */
+				empty: () => LocalizedString
+				/**
+				 * No property card will be shown when nothing is selected.
+				 */
+				hint: () => LocalizedString
+			}
 		}
 		format: {
 			/**
@@ -703,19 +837,19 @@ export type TranslationFunctions = {
 			 */
 			description: () => LocalizedString
 			/**
-			 * .png - default
+			 * png - default
 			 */
 			png0: () => LocalizedString
 			/**
-			 * .png - transparent background image
+			 * png - export transparent background image
 			 */
 			png1: () => LocalizedString
 			/**
-			 * .jpg - jpg format image
+			 * jpg - export jpg image
 			 */
 			jpg: () => LocalizedString
 			/**
-			 * .pdf - single page pdf
+			 * pdf - export single page pdf
 			 */
 			pdf: () => LocalizedString
 		}
@@ -753,7 +887,7 @@ export type TranslationFunctions = {
 			 */
 			name: () => LocalizedString
 			/**
-			 * Where to display
+			 * Display position
 			 */
 			position: () => LocalizedString
 			/**
@@ -761,7 +895,7 @@ export type TranslationFunctions = {
 			 */
 			remark: () => LocalizedString
 			/**
-			 * Align
+			 * Alignment
 			 */
 			align: () => LocalizedString
 			/**
@@ -780,7 +914,7 @@ export type TranslationFunctions = {
 				 */
 				label: () => LocalizedString
 				/**
-				 * Enable watermark, supportting text watermark and image watermark.
+				 * Enable watermark, supporting text watermark and image watermark.
 				 */
 				description: () => LocalizedString
 			}
@@ -804,7 +938,7 @@ export type TranslationFunctions = {
 			}
 			text: {
 				/**
-				 * Text content
+				 * Watermark text content
 				 */
 				content: () => LocalizedString
 				/**
@@ -827,7 +961,7 @@ export type TranslationFunctions = {
 					 */
 					upload: () => LocalizedString
 					/**
-					 * Select from vault
+					 * Select from current vault
 					 */
 					select: () => LocalizedString
 				}
@@ -858,7 +992,7 @@ export type TranslationFunctions = {
 			y: () => LocalizedString
 		}
 		/**
-		 * Watermark preview
+		 * Watermark effect preview
 		 */
 		preview: () => LocalizedString
 		/**

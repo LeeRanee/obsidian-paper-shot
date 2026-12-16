@@ -8,6 +8,7 @@ import { lowerCase } from 'lodash';
 import clsx from 'clsx';
 import { getRemoteImageUrl } from 'src/utils/capture';
 import { calculateSplitLines, getElementMeasures } from 'src/utils/split';
+import PropertyCard from './PropertyCard';
 
 const alignMap = {
   left: 'flex-start',
@@ -190,7 +191,13 @@ const Target = forwardRef<
                   </div>
                 </div>
               )}
+            {setting.metadataCard?.enable && setting.metadataCard.position !== 'bottom' && (
+              <PropertyCard frontmatter={frontmatter} config={setting.metadataCard} />
+            )}
             <div ref={contentRef} className={`paper-shot-split-${setting.split.mode} paper-shot-markdown`}></div>
+            {setting.metadataCard?.enable && setting.metadataCard.position === 'bottom' && (
+              <PropertyCard frontmatter={frontmatter} config={setting.metadataCard} />
+            )}
           </div>
         </Watermark>
         {setting.authorInfo.show

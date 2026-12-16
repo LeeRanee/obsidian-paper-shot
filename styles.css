@@ -284,3 +284,140 @@ If your plugin does not need CSS, delete this file.
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+/* Property card */
+.paper-shot-properties {
+  color: var(--text-normal);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.paper-shot-properties-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+  margin: 4px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-secondary);
+}
+
+.paper-shot-properties-card .paper-shot-property-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.paper-shot-properties-bottom {
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.paper-shot-property-label {
+  margin-bottom: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.paper-shot-property-value {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.paper-shot-property-link {
+  color: var(--link-color, var(--interactive-accent));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
+.paper-shot-property-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.paper-shot-property-tag {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--background-modifier-hover);
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+}
+
+.paper-shot-properties-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 4px 0 16px;
+}
+
+.paper-shot-properties-inline .paper-shot-property-item {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-secondary);
+}
+
+.paper-shot-properties-inline .paper-shot-property-label {
+  margin-bottom: 0;
+}
+
+/* Property picker in export modal */
+.paper-shot-property-picker {
+  padding: 10px 0;
+}
+
+.paper-shot-property-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.paper-shot-property-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.paper-shot-property-chip:hover {
+  background: var(--background-modifier-hover);
+}
+
+.paper-shot-property-chip.is-selected {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.paper-shot-property-picker-empty,
+.paper-shot-property-picker-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}

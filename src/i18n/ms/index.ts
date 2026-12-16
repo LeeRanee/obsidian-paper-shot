@@ -28,6 +28,30 @@ const ms = {
   noMarkdownFile: 'Tiada fail markdown dalam direktori semasa',
   selectAll: 'Pilih Semua',
   setting: {
+    metadataCard: {
+      label: 'Property card (selective display)',
+      description: 'Selectively display note properties on the exported image with a polished layout.',
+      fields: {
+        label: 'Properties to show',
+        description: 'Enter property names separated by commas, e.g. source, author. Leave empty to show nothing.',
+      },
+      position: {
+        label: 'Display position',
+        top: 'Below title',
+        bottom: 'End of content',
+      },
+      style: {
+        label: 'Layout style',
+        card: 'Card',
+        inline: 'Inline pills',
+      },
+      picker: {
+        label: 'Pick properties from this note',
+        description: 'Click a property to add or remove it; the order shown is the display order.',
+        empty: 'This note has no displayable properties',
+        hint: 'No property card will be shown when nothing is selected.',
+      },
+    },
     title: 'PaperShot',
     imageWidth: {
       label: 'Lebar Imej Eksport Lalai',

@@ -67,6 +67,39 @@ const ModalContent: FC<{
       type: 'boolean',
     },
     {
+      label: L.setting.metadataCard.label(),
+      desc: L.setting.metadataCard.description(),
+      path: 'metadataCard.enable',
+      type: 'boolean',
+    },
+    {
+      label: L.setting.metadataCard.fields.label(),
+      desc: L.setting.metadataCard.fields.description(),
+      path: 'metadataCard.fields',
+      type: 'string',
+      when: { flag: true, path: 'metadataCard.enable' },
+    },
+    {
+      label: L.setting.metadataCard.position.label(),
+      path: 'metadataCard.position',
+      type: 'select',
+      options: [
+        { text: L.setting.metadataCard.position.top(), value: 'top' },
+        { text: L.setting.metadataCard.position.bottom(), value: 'bottom' },
+      ],
+      when: { flag: true, path: 'metadataCard.enable' },
+    },
+    {
+      label: L.setting.metadataCard.style.label(),
+      path: 'metadataCard.style',
+      type: 'select',
+      options: [
+        { text: L.setting.metadataCard.style.card(), value: 'card' },
+        { text: L.setting.metadataCard.style.inline(), value: 'inline' },
+      ],
+      when: { flag: true, path: 'metadataCard.enable' },
+    },
+    {
       label: L.imageWidth(),
       path: 'width',
       type: 'number',

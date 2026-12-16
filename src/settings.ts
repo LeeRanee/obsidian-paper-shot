@@ -8,6 +8,12 @@ export const DEFAULT_SETTINGS: ISettings = {
   resolutionMode: '3x' as ResolutionMode,
   format: 'png0',
   showMetadata: false,
+  metadataCard: {
+    enable: false,
+    fields: '',
+    position: 'top',
+    style: 'card',
+  },
   recursive: false,
   quickExportSelection: false,
   padding: {

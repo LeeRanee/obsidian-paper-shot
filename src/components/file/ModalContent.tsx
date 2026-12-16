@@ -1,6 +1,6 @@
 import { type App, type FrontMatterCache, Notice, Platform } from 'obsidian';
 import React, {
-  useState, useRef, type FC, useEffect, useCallback,
+  useState, useRef, type FC, useEffect, useCallback, useMemo,
 } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import { isCopiable } from 'src/imageFormatTester';
@@ -8,12 +8,46 @@ import { copy, save, saveAll } from '../../utils/capture';
 import L from '../../L';
 import Target, { type TargetRef } from '../common/Target';
 import FormItems from '../common/form/FormItems';
+import { parsePropertyFields } from '../common/PropertyCard';
 
 const formSchema: FormSchema<ISettings> = [
   {
     label: L.includingFilename(),
     path: 'showFilename',
     type: 'boolean',
+  },
+  {
+    label: L.setting.metadataCard.label(),
+    desc: L.setting.metadataCard.description(),
+    path: 'metadataCard.enable',
+    type: 'boolean',
+  },
+  {
+    label: L.setting.metadataCard.fields.label(),
+    desc: L.setting.metadataCard.fields.description(),
+    path: 'metadataCard.fields',
+    type: 'string',
+    when: { flag: true, path: 'metadataCard.enable' },
+  },
+  {
+    label: L.setting.metadataCard.position.label(),
+    path: 'metadataCard.position',
+    type: 'select',
+    options: [
+      { text: L.setting.metadataCard.position.top(), value: 'top' },
+      { text: L.setting.metadataCard.position.bottom(), value: 'bottom' },
+    ],
+    when: { flag: true, path: 'metadataCard.enable' },
+  },
+  {
+    label: L.setting.metadataCard.style.label(),
+    path: 'metadataCard.style',
+    type: 'select',
+    options: [
+      { text: L.setting.metadataCard.style.card(), value: 'card' },
+      { text: L.setting.metadataCard.style.inline(), value: 'inline' },
+    ],
+    when: { flag: true, path: 'metadataCard.enable' },
   },
   {
     label: L.imageWidth(),
@@ -343,6 +377,32 @@ const ModalContent: FC<{
     setProcessing(false);
   }, [root, formData.format, formData.resolutionMode, formData.split, app, title]);
 
+  const propertyKeys = useMemo(() => {
+    if (!frontmatter) {
+      return [];
+    }
+    return Object.keys(frontmatter).filter(
+      key => !['cssclasses', 'cssclass', 'position'].includes(key.toLowerCase()),
+    );
+  }, [frontmatter]);
+
+  const selectedPropertyKeys = parsePropertyFields(formData.metadataCard?.fields);
+
+  const togglePropertyKey = useCallback((key: string) => {
+    const current = parsePropertyFields(formData.metadataCard?.fields);
+    const exists = current.some(item => item.toLowerCase() === key.toLowerCase());
+    const next = exists
+      ? current.filter(item => item.toLowerCase() !== key.toLowerCase())
+      : [...current, key];
+    setFormData({
+      ...formData,
+      metadataCard: {
+        ...formData.metadataCard,
+        fields: next.join(', '),
+      },
+    });
+  }, [formData]);
+
   return (
     <div className='paper-shot-preview-root'>
       <div className='paper-shot-preview-main'>
@@ -353,6 +413,44 @@ const ModalContent: FC<{
             settings={formData}
             app={app}
           />
+          {formData.metadataCard?.enable && (
+            <div className='paper-shot-property-picker'>
+              <div className='setting-item-name'>
+                {L.setting.metadataCard.picker.label()}
+              </div>
+              <div className='setting-item-description'>
+                {L.setting.metadataCard.picker.description()}
+              </div>
+              {propertyKeys.length > 0 ? (
+                <div className='paper-shot-property-chips'>
+                  {propertyKeys.map(key => {
+                    const selected = selectedPropertyKeys.some(
+                      item => item.toLowerCase() === key.toLowerCase(),
+                    );
+                    return (
+                      <button
+                        key={key}
+                        type='button'
+                        className={`paper-shot-property-chip${selected ? ' is-selected' : ''}`}
+                        onClick={() => togglePropertyKey(key)}
+                      >
+                        {key}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className='paper-shot-property-picker-empty'>
+                  {L.setting.metadataCard.picker.empty()}
+                </div>
+              )}
+              {propertyKeys.length > 0 && selectedPropertyKeys.length === 0 && (
+                <div className='paper-shot-property-picker-hint'>
+                  {L.setting.metadataCard.picker.hint()}
+                </div>
+              )}
+            </div>
+          )}
           {formData.split.mode !== 'none' && formData.split.mode !== 'hr' && <div className='info-text'>
             {L.splitInfo({ rootHeight, splitHeight: formData.split.height, pages })}
           </div>}

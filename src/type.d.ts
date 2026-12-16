@@ -7,6 +7,12 @@ declare type ISettings = {
   resolutionMode: ResolutionMode;
   format: FileFormat;
   showMetadata: boolean;
+  metadataCard: {
+    enable: boolean;
+    fields: string;
+    position: 'top' | 'bottom';
+    style: 'card' | 'inline';
+  };
   recursive: boolean;
   quickExportSelection: boolean;
   padding: {
