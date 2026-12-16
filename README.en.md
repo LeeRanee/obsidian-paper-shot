@@ -42,9 +42,15 @@ Also, you can access this function from the editor menu:
 
 ## Installation
 
-### Obsidian
+> This plugin is not yet listed in the official Obsidian community plugin store. Please install it via [BRAT](https://github.com/TfTHacker/obsidian42-brat).
 
-Search `PaperShot` in community plugins.
+### Install via BRAT
+
+1. First install and enable the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin in Obsidian (search `BRAT` in community plugins).
+2. Open `Settings → BRAT → Add Beta plugin`.
+3. Paste this plugin's GitHub repository URL in the input box: `LeeRanee/obsidian-paper-shot`.
+4. Click `Add Plugin`, then enable `PaperShot` in `Settings → Community plugins`.
+5. BRAT will automatically detect and prompt for updates when new versions are released.
 
 ## Custom Styles
 

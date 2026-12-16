@@ -42,9 +42,15 @@
 
 ## 安装
 
-### Obsidian
+> 本插件尚未上架 Obsidian 官方插件市场，请通过 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 插件安装。
 
-在社区插件中搜索 `PaperShot`。
+### 通过 BRAT 安装
+
+1. 先在 Obsidian 中安装并启用 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 插件（在社区插件中搜索 `BRAT`）。
+2. 打开 `设置 → BRAT → Add Beta plugin`。
+3. 在输入框中粘贴本插件的 GitHub 仓库地址：`LeeRanee/obsidian-paper-shot`。
+4. 点击 `Add Plugin`，然后在 `设置 → 社区插件` 中启用 `PaperShot`。
+5. 之后插件有更新时，BRAT 会自动检测并提示更新。
 
 ## 自定义样式
 
