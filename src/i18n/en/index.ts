@@ -41,6 +41,25 @@ const en = {
       description:
         'Set the width of the exported image in pixel. The default is 640px.',
     },
+    imageTemplate: {
+      label: 'Size template',
+      description:
+        'Apply a size preset (width + aspect ratio). Long content is paginated per canvas, short content is padded.',
+      custom: 'Custom',
+      customHint: 'You have edited the size; save it as a template if needed.',
+      save: 'Save as template',
+      saveSuccess: 'Template saved.',
+      name: 'Template name',
+      namePlaceholder: 'e.g. My phone preset',
+      free: 'Free long image',
+      phone: 'Phone',
+      tablet: 'Tablet',
+      desktop: 'Desktop',
+      square: 'Square',
+      photo: 'Photo',
+      ultrawide: 'Ultrawide',
+      ratioLabel: 'Aspect ratio',
+    },
     padding: {
       title: 'Image Padding',
       description: 'Set padding for the exported image. The default is 6px for all sides.',

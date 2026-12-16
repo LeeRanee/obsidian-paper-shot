@@ -8,6 +8,7 @@ import { lowerCase } from 'lodash';
 import clsx from 'clsx';
 import { getRemoteImageUrl } from 'src/utils/capture';
 import { calculateSplitLines, getElementMeasures } from 'src/utils/split';
+import { getCanvasHeight } from 'src/templates';
 import PropertyCard from './PropertyCard';
 
 const alignMap = {
@@ -55,7 +56,7 @@ const Target = forwardRef<
   }, []);
 
   const splitLines = useMemo(() => {
-    if (!rootHeight || setting.split.mode === 'none') return [];
+    if (!rootHeight || setting.split.mode === 'none' || setting.imageTemplate.ratio !== 'free') return [];
 
     let elements;
     if (rootRef.current) {
@@ -72,7 +73,7 @@ const Target = forwardRef<
     // 通知父组件分页变化
     onSplitChange?.(lines);
     return lines;
-  }, [setting.split.height, setting.split.overlap, setting.split.mode, rootHeight, onSplitChange]);
+  }, [setting.split.height, setting.split.overlap, setting.split.mode, setting.imageTemplate.ratio, rootHeight, onSplitChange]);
 
   const splitLineStyle = useMemo(() => ({
     position: 'absolute',
@@ -107,12 +108,16 @@ const Target = forwardRef<
       if (!clipRef.current || !rootRef.current) return;
       clipRef.current.style.height = `${height}px`;
       clipRef.current.style.overflow = 'hidden';
+      // 末页留白时，用背景色补齐到画布高度，保证比例一致。透明格式保持透明。
+      clipRef.current.style.backgroundColor =
+        setting.format === 'png1' ? 'transparent' : 'var(--background-primary)';
       rootRef.current.style.transform = `translateY(-${startY}px)`;
     },
     resetClip: () => {
       if (!clipRef.current || !rootRef.current) return;
       clipRef.current.style.height = '';
       clipRef.current.style.overflow = '';
+      clipRef.current.style.backgroundColor = '';
       rootRef.current.style.transform = '';
     }
   }), [clipRef.current, rootRef.current]);
@@ -158,6 +163,10 @@ const Target = forwardRef<
           backgroundColor:
             setting.format === 'png1' ? 'unset' : 'var(--background-primary)',
           position: 'relative',
+          minHeight:
+            setting.imageTemplate.ratio !== 'free'
+              ? `${getCanvasHeight(setting.width, setting.imageTemplate.ratio)}px`
+              : undefined,
         }}
       >
         <Watermark {...watermarkProps}>

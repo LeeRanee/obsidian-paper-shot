@@ -7,6 +7,10 @@ import { fileToBase64 } from '../../../utils';
 import L from '../../../L';
 import ImageSelectModal from '../imageSelectModal';
 import { getRemoteImageUrl } from 'src/utils/capture';
+import {
+  getAllTemplates, getTemplateOptionLabel, applyTemplate,
+  isTemplateApplied, CUSTOM_TEMPLATE_ID,
+} from 'src/templates';
 
 const Control: FC<{
   fieldSchema: FieldSchema<ISettings>;
@@ -118,6 +122,43 @@ const Control: FC<{
               {option.text}
             </option>
           ))}
+        </select>
+      );
+    }
+
+    case 'template': {
+      const templates = getAllTemplates(setting.customTemplates);
+      const current = setting.imageTemplate;
+      const currentTemplate = templates.find(t => t.id === current.templateId);
+      const applied = isTemplateApplied(currentTemplate, setting.width, current.ratio);
+      const selectValue = applied ? current.templateId : CUSTOM_TEMPLATE_ID;
+
+      const applyAndUpdate = (templateId: string) => {
+        if (templateId === CUSTOM_TEMPLATE_ID) {
+          return;
+        }
+
+        const tpl = templates.find(t => t.id === templateId);
+        const { width, ratio } = applyTemplate(tpl, setting.width, current.ratio);
+        update({
+          ...setting,
+          width,
+          imageTemplate: { templateId, ratio },
+        });
+      };
+
+      return (
+        <select
+          className='dropdown'
+          value={selectValue}
+          onChange={e => applyAndUpdate(e.target.value)}
+        >
+          {templates.map(t => (
+            <option key={t.id} value={t.id}>
+              {getTemplateOptionLabel(t)}
+            </option>
+          ))}
+          <option value={CUSTOM_TEMPLATE_ID}>{L.setting.imageTemplate.custom()}</option>
         </select>
       );
     }

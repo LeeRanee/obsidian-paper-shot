@@ -105,6 +105,12 @@ const ModalContent: FC<{
       type: 'number',
     },
     {
+      label: L.setting.imageTemplate.label(),
+      desc: L.setting.imageTemplate.description(),
+      path: 'imageTemplate',
+      type: 'template',
+    },
+    {
       label: L.setting.userInfo.show(),
       path: 'authorInfo.show',
       type: 'boolean',

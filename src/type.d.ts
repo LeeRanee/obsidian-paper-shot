@@ -1,5 +1,24 @@
 declare type FileFormat = 'png0' | 'png1' | 'jpg' | 'pdf' | 'webp';
 
+declare type ResolutionMode = '1x' | '2x' | '3x' | '4x';
+
+declare type AspectRatioKey =
+  | 'free'
+  | '9:16'
+  | '3:4'
+  | '1:1'
+  | '4:3'
+  | '3:2'
+  | '16:9'
+  | '21:9';
+
+declare type ImageTemplate = {
+  id: string;
+  name: string;
+  ratio: AspectRatioKey;
+  defaultWidth?: number;
+};
+
 // eslint-disable-next-line @typescript-eslint/naming-convention
 declare type ISettings = {
   width?: number;
@@ -52,6 +71,11 @@ declare type ISettings = {
     overlap: number;
     mode: SplitMode;
   };
+  imageTemplate: {
+    templateId: string;
+    ratio: AspectRatioKey;
+  };
+  customTemplates: ImageTemplate[];
 };
 
 type ConditionType<T> = { flag: any; path: string } | ((data: T) => boolean);
@@ -73,7 +97,14 @@ type SelectFieldSchema<T> = {
   when?: ConditionType<T>;
   desc?: string;
 };
-declare type FieldSchema<T> = BaseFieldSchema<T> | SelectFieldSchema<T>;
+type TemplateFieldSchema<T> = {
+  label: string;
+  path: string;
+  type: 'template';
+  when?: ConditionType<T>;
+  desc?: string;
+};
+declare type FieldSchema<T> = BaseFieldSchema<T> | SelectFieldSchema<T> | TemplateFieldSchema<T>;
 declare type FormSchema<T> = Array<FieldSchema<T>>;
 
 declare type MetadataType =
@@ -87,5 +118,3 @@ declare type MetadataType =
   | 'aliases';
 
 declare type SplitMode = 'none' | 'fixed' | 'hr' | 'auto';
-
-declare type ResolutionMode = '1x' | '2x' | '3x' | '4x';

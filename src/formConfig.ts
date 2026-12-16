@@ -10,7 +10,7 @@ export interface SettingItem<T = any> {
   id: string;
   label: string;
   description?: string;
-  type: 'text' | 'number' | 'toggle' | 'dropdown' | 'color' | 'file';
+  type: 'text' | 'number' | 'toggle' | 'dropdown' | 'color' | 'file' | 'template';
   defaultValue?: T;
   placeholder?: string;
   options?: Array<{ value: string; text: string }>;
@@ -28,6 +28,12 @@ export const createSettingConfig = async (app: App): Promise<SettingItem[]> => {
       description: L.setting.imageWidth.description(),
       type: 'number',
       placeholder: '640',
+    },
+    {
+      id: 'imageTemplate',
+      label: L.setting.imageTemplate.label(),
+      description: L.setting.imageTemplate.description(),
+      type: 'template',
     },
     {
       id: 'padding.top',

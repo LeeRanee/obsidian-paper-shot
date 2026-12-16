@@ -163,6 +163,72 @@ type RootTranslation = {
 			 */
 			description: string
 		}
+		imageTemplate: {
+			/**
+			 * S​i​z​e​ ​t​e​m​p​l​a​t​e
+			 */
+			label: string
+			/**
+			 * A​p​p​l​y​ ​a​ ​s​i​z​e​ ​p​r​e​s​e​t​ ​(​w​i​d​t​h​ ​+​ ​a​s​p​e​c​t​ ​r​a​t​i​o​)​.​ ​L​o​n​g​ ​c​o​n​t​e​n​t​ ​i​s​ ​p​a​g​i​n​a​t​e​d​ ​p​e​r​ ​c​a​n​v​a​s​,​ ​s​h​o​r​t​ ​c​o​n​t​e​n​t​ ​i​s​ ​p​a​d​d​e​d​.
+			 */
+			description: string
+			/**
+			 * C​u​s​t​o​m
+			 */
+			custom: string
+			/**
+			 * Y​o​u​ ​h​a​v​e​ ​e​d​i​t​e​d​ ​t​h​e​ ​s​i​z​e​;​ ​s​a​v​e​ ​i​t​ ​a​s​ ​a​ ​t​e​m​p​l​a​t​e​ ​i​f​ ​n​e​e​d​e​d​.
+			 */
+			customHint: string
+			/**
+			 * S​a​v​e​ ​a​s​ ​t​e​m​p​l​a​t​e
+			 */
+			save: string
+			/**
+			 * T​e​m​p​l​a​t​e​ ​s​a​v​e​d​.
+			 */
+			saveSuccess: string
+			/**
+			 * T​e​m​p​l​a​t​e​ ​n​a​m​e
+			 */
+			name: string
+			/**
+			 * e​.​g​.​ ​M​y​ ​p​h​o​n​e​ ​p​r​e​s​e​t
+			 */
+			namePlaceholder: string
+			/**
+			 * F​r​e​e​ ​l​o​n​g​ ​i​m​a​g​e
+			 */
+			free: string
+			/**
+			 * P​h​o​n​e
+			 */
+			phone: string
+			/**
+			 * T​a​b​l​e​t
+			 */
+			tablet: string
+			/**
+			 * D​e​s​k​t​o​p
+			 */
+			desktop: string
+			/**
+			 * S​q​u​a​r​e
+			 */
+			square: string
+			/**
+			 * P​h​o​t​o
+			 */
+			photo: string
+			/**
+			 * U​l​t​r​a​w​i​d​e
+			 */
+			ultrawide: string
+			/**
+			 * A​s​p​e​c​t​ ​r​a​t​i​o
+			 */
+			ratioLabel: string
+		}
 		padding: {
 			/**
 			 * I​m​a​g​e​ ​P​a​d​d​i​n​g
@@ -697,6 +763,72 @@ export type TranslationFunctions = {
 			 * Set the width of the exported image in pixel. The default is 640px.
 			 */
 			description: () => LocalizedString
+		}
+		imageTemplate: {
+			/**
+			 * Size template
+			 */
+			label: () => LocalizedString
+			/**
+			 * Apply a size preset (width + aspect ratio). Long content is paginated per canvas, short content is padded.
+			 */
+			description: () => LocalizedString
+			/**
+			 * Custom
+			 */
+			custom: () => LocalizedString
+			/**
+			 * You have edited the size; save it as a template if needed.
+			 */
+			customHint: () => LocalizedString
+			/**
+			 * Save as template
+			 */
+			save: () => LocalizedString
+			/**
+			 * Template saved.
+			 */
+			saveSuccess: () => LocalizedString
+			/**
+			 * Template name
+			 */
+			name: () => LocalizedString
+			/**
+			 * e.g. My phone preset
+			 */
+			namePlaceholder: () => LocalizedString
+			/**
+			 * Free long image
+			 */
+			free: () => LocalizedString
+			/**
+			 * Phone
+			 */
+			phone: () => LocalizedString
+			/**
+			 * Tablet
+			 */
+			tablet: () => LocalizedString
+			/**
+			 * Desktop
+			 */
+			desktop: () => LocalizedString
+			/**
+			 * Square
+			 */
+			square: () => LocalizedString
+			/**
+			 * Photo
+			 */
+			photo: () => LocalizedString
+			/**
+			 * Ultrawide
+			 */
+			ultrawide: () => LocalizedString
+			/**
+			 * Aspect ratio
+			 */
+			ratioLabel: () => LocalizedString
 		}
 		padding: {
 			/**

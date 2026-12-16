@@ -5,6 +5,7 @@ import React, {
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import { isCopiable } from 'src/imageFormatTester';
 import { copy, save, saveAll } from '../../utils/capture';
+import { getCanvasHeight } from 'src/templates';
 import L from '../../L';
 import Target, { type TargetRef } from '../common/Target';
 import FormItems from '../common/form/FormItems';
@@ -20,6 +21,12 @@ const basicSchema: FormSchema<ISettings> = [
     label: L.imageWidth(),
     path: 'width',
     type: 'number',
+  },
+  {
+    label: L.setting.imageTemplate.label(),
+    desc: L.setting.imageTemplate.description(),
+    path: 'imageTemplate',
+    type: 'template',
   },
   {
     path: 'padding.top',
@@ -319,6 +326,21 @@ const ModalContent: FC<{
   }, [formData.split.mode]);
 
   useEffect(() => {
+    // 比例模式：按画布高度计算分页数，覆盖旧 split 分页
+    if (formData.imageTemplate.ratio === 'free') {
+      return;
+    }
+
+    const canvasHeight = getCanvasHeight(formData.width, formData.imageTemplate.ratio);
+    if (!canvasHeight || canvasHeight <= 0 || rootHeight <= 0) {
+      setPages(1);
+      return;
+    }
+
+    setPages(Math.max(1, Math.ceil(rootHeight / canvasHeight)));
+  }, [formData.imageTemplate.ratio, formData.width, rootHeight]);
+
+  useEffect(() => {
     // eslint-disable-next-line @typescript-eslint/no-floating-promises
     isCopiable(formData.format).then(result => {
       setAllowCopy(Boolean(result));
@@ -382,12 +404,13 @@ const ModalContent: FC<{
         formData.split.mode,
         app,
         title,
+        getCanvasHeight(formData.width, formData.imageTemplate.ratio),
       );
     } catch {
       new Notice(L.copyFail());
     }
     setProcessing(false);
-  }, [root, formData.format, formData.resolutionMode, formData.split, app, title]);
+  }, [root, formData.format, formData.resolutionMode, formData.split, app, title, formData.imageTemplate, formData.width]);
 
   const propertyKeys = useMemo(() => {
     if (!frontmatter) {

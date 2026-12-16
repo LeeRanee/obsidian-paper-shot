@@ -9,6 +9,7 @@ import L from '../L';
 import makeHTML from './makeHTML';
 import { fileToBase64, delay, getMime } from '.';
 import { calculateSplitPositions, getElementMeasures } from './split';
+import { getAspectSplitPositions, getCanvasHeight } from '../templates';
 
 async function getBlob(el: HTMLElement, resolutionMode: ResolutionMode, type: string): Promise<Blob> {
   const scale = resolutionMode === '2x' ? 2 : resolutionMode === '3x' ? 3 : resolutionMode === '4x' ? 4 : 1;
@@ -143,11 +144,15 @@ export async function saveMultipleFiles(
       setClip: (startY: number, height: number) => {
         el.style.height = `${height}px`;
         el.style.overflow = 'hidden';
+        // 末页留白时用背景色补齐，保证比例一致。透明格式保持透明。
+        el.style.backgroundColor =
+          settings.format === 'png1' ? 'transparent' : 'var(--background-primary)';
         el.style.transform = `translateY(-${startY}px)`;
       },
       resetClip: () => {
         el.style.height = '';
         el.style.overflow = '';
+        el.style.backgroundColor = '';
         el.style.transform = '';
       },
     };
@@ -161,6 +166,7 @@ export async function saveMultipleFiles(
       split.mode,
       app,
       file.basename,
+      getCanvasHeight(settings.width, settings.imageTemplate.ratio),
     );
 
     finished++;
@@ -195,18 +201,21 @@ export async function saveAll(
   splitMode: SplitMode,
   app: App,
   title: string,
+  canvasHeight?: number,
 ) {
   try {
     // 计算需要分割的页数和位置
     const totalHeight = target.contentElement.clientHeight;
-    const elements = getElementMeasures(target.contentElement, splitMode);
 
-    const splitPositions = calculateSplitPositions({
-      mode: splitMode,
-      height: splitHeight,
-      overlap: splitOverlap,
-      totalHeight,
-    }, elements);
+    // 比例模板激活时，按画布高度分页；否则沿用原有拆分逻辑
+    const splitPositions = canvasHeight
+      ? getAspectSplitPositions(totalHeight, canvasHeight)
+      : calculateSplitPositions({
+        mode: splitMode,
+        height: splitHeight,
+        overlap: splitOverlap,
+        totalHeight,
+      }, getElementMeasures(target.contentElement, splitMode));
 
     if (format === 'pdf') {
       // PDF 格式：创建多页 PDF

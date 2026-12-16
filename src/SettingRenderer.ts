@@ -3,6 +3,7 @@ import {
   Setting,
   setIcon,
   Modal,
+  Notice,
 } from 'obsidian';
 import type { SettingItem } from './formConfig';
 import L from './L';
@@ -10,6 +11,10 @@ import { delay, fileToBase64 } from './utils';
 import ImageSelectModal from './components/common/imageSelectModal';
 import { renderPreview } from './settingPreview';
 import type ExportImagePlugin from './ExportImagePlugin';
+import {
+  getAllTemplates, getTemplateOptionLabel, applyTemplate,
+  isTemplateApplied, generateTemplateId, CUSTOM_TEMPLATE_ID,
+} from './templates';
 
 export class SettingRenderer {
   private app: App;
@@ -115,6 +120,107 @@ export class SettingRenderer {
             });
           }
           break;
+
+        case 'template': {
+          const templates = getAllTemplates(this.plugin.settings.customTemplates);
+          const current = this.plugin.settings.imageTemplate;
+          const currentTemplate = templates.find(t => t.id === current.templateId);
+          const applied = isTemplateApplied(currentTemplate, this.plugin.settings.width, current.ratio);
+          const selectValue = applied ? current.templateId : CUSTOM_TEMPLATE_ID;
+
+          const controlRow = createDiv({
+            cls: 'setting-item-control',
+            attr: { style: 'display: flex; gap: 8px; align-items: center;' },
+          });
+
+          const dropdown = controlRow.createEl('select', { cls: 'dropdown' });
+          templates.forEach(t => {
+            dropdown.createEl('option', { value: t.id, text: getTemplateOptionLabel(t) });
+          });
+          dropdown.createEl('option', { value: CUSTOM_TEMPLATE_ID, text: L.setting.imageTemplate.custom() });
+          dropdown.value = selectValue;
+          dropdown.onchange = async () => {
+            if (dropdown.value === CUSTOM_TEMPLATE_ID) {
+              return;
+            }
+
+            const tpl = templates.find(t => t.id === dropdown.value);
+            const { width, ratio } = applyTemplate(tpl, this.plugin.settings.width, current.ratio);
+            this.plugin.settings.width = width;
+            this.plugin.settings.imageTemplate = { templateId: dropdown.value, ratio };
+            await this.plugin.saveSettings();
+            await this.render(undefined);
+          };
+
+          setting.settingEl.appendChild(controlRow);
+
+          if (!applied) {
+            const saveButton = controlRow.createEl('button', { text: L.setting.imageTemplate.save() });
+            saveButton.onclick = async () => {
+              const modal = new Modal(this.app);
+              modal.titleEl.setText(L.setting.imageTemplate.save());
+
+              const input = modal.contentEl.createEl('input', {
+                attr: {
+                  type: 'text',
+                  placeholder: L.setting.imageTemplate.namePlaceholder(),
+                  style: 'width: 100%; margin: 1em 0;',
+                },
+              });
+
+              const doSave = async () => {
+                const name = input.value.trim();
+                if (!name) {
+                  return;
+                }
+
+                const newTemplate: ImageTemplate = {
+                  id: generateTemplateId(),
+                  name,
+                  ratio: this.plugin.settings.imageTemplate.ratio,
+                  defaultWidth: this.plugin.settings.width,
+                };
+                this.plugin.settings.customTemplates = [...this.plugin.settings.customTemplates, newTemplate];
+                this.plugin.settings.imageTemplate = { templateId: newTemplate.id, ratio: newTemplate.ratio };
+                await this.plugin.saveSettings();
+                new Notice(L.setting.imageTemplate.saveSuccess());
+                modal.close();
+                await this.render(undefined);
+              };
+
+              input.onkeydown = (e) => {
+                if (e.key === 'Enter') {
+                  // eslint-disable-next-line @typescript-eslint/no-floating-promises
+                  doSave();
+                } else if (e.key === 'Escape') {
+                  modal.close();
+                }
+              };
+
+              const buttonDiv = modal.contentEl.createDiv({
+                cls: 'modal-button-container',
+                attr: {
+                  style: 'display: flex; justify-content: flex-end; gap: 8px; margin-top: 1em;',
+                },
+              });
+              const confirmButton = buttonDiv.createEl('button', {
+                text: L.confirm(),
+                cls: 'mod-cta',
+              });
+              confirmButton.onclick = () => {
+                // eslint-disable-next-line @typescript-eslint/no-floating-promises
+                doSave();
+              };
+              buttonDiv.createEl('button', { text: L.cancel() }).onclick = () => {
+                modal.close();
+              };
+
+              modal.open();
+              setTimeout(() => input.focus(), 0);
+            };
+          }
+          break;
+        }
 
         case 'color':
           setting.addColorPicker(picker => {

@@ -29,7 +29,9 @@ export default async function (
 ) {
   // 创建元素和模态框先
   const el = document.createElement('div');
-  const skipConfig = type === 'selection' && settings.quickExportSelection;
+  // 比例模板激活时，内容可能超过一页，无法可靠地快速复制单张，
+  // 因此跳过快速导出，进入预览弹窗让用户看到分页。
+  const skipConfig = type === 'selection' && settings.quickExportSelection && settings.imageTemplate.ratio === 'free';
   
   // 如果是快速导出，创建隐藏的div元素进行处理
   if (skipConfig) {
